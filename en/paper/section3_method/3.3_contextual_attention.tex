@@ -1,0 +1,81 @@
+\subsection{Contextual Attention Module}
+\label{sec:cam}
+
+Repeated windows, doors, and decorative elements provide cues for associating distant positions in facade images. AMSE aggregates local information within fixed axial neighborhoods. At the third stage, we introduce a Contextual Attention Module (CAM) that retrieves reference features from candidate positions across the feature map according to patch content. CAM adopts the Contextual Attention mechanism introduced by Yu et al.\cite{yu2018generative}, combining low-resolution patch matching, affinity aggregation, and reconstruction at the original feature resolution to produce the third-stage decoder features.
+
+\subsubsection{Matching and Reconstruction Patches}
+
+The input is
+\begin{equation}
+X=F_3\in\mathbb{R}^{B\times C\times H_3\times W_3},\qquad C=320.
+\label{eq:cam_input}
+\end{equation}
+Both query and candidate features are obtained from $X$, with a fixed matching downsampling factor of $r=2$. We use feature dimensions for which $H_3$ and $W_3$ are even. Nearest-neighbor downsampling gives
+\begin{equation}
+\widetilde X=\mathcal{D}_2(X),\qquad
+h=H_3/2,\quad w=W_3/2,\quad N=hw.
+\label{eq:cam_downsample}
+\end{equation}
+The batch index is omitted below. Let $\mathcal{E}_{k,s,a}$ denote patch extraction with kernel size $k$, stride $s$, and zero padding of $a$ on each side. Matching patches of size $3\times3$ are extracted from $\widetilde X$ with stride 1. The flattened patch at query position $p$ is
+\begin{equation}
+z_p=\operatorname{vec}\!\left(\mathcal{E}_{3,1,1}(\widetilde X)_p\right)
+\in\mathbb{R}^{9C}.
+\label{eq:cam_matching_patch}
+\end{equation}
+Candidate position $q$ ranges over all $N$ locations of the same grid and has vector $z_q$. Reconstruction patches are extracted from $X$ before downsampling:
+\begin{equation}
+R_q=\mathcal{E}_{4,2,1}(X)_q\in\mathbb{R}^{C\times4\times4}.
+\label{eq:cam_reconstruction_patch}
+\end{equation}
+Under these size conditions, both patch banks contain $N$ locations indexed in the same grid order. The $3\times3$ patches supply matching information, while the $4\times4$ patches retain features at the original resolution for reconstruction.
+
+\subsubsection{Global Association and Affinity Aggregation}
+
+Each candidate patch is first normalized over its channel and spatial dimensions. Its inner product with the query patch defines the affinity:
+\begin{equation}
+\widehat z_q=\frac{z_q}{\max(\lVert z_q\rVert_2,\varepsilon)},\qquad
+S_{q,p}=\widehat z_q^{\mathsf T}z_p,\quad \varepsilon=10^{-4}.
+\label{eq:cam_similarity}
+\end{equation}
+The candidate patches serve as input-derived dynamic convolution kernels applied to $\widetilde X$, producing $S\in\mathbb{R}^{N\times N}$. Rows index candidate positions and columns index query positions. This association retains query magnitude and combines responses at corresponding relative positions within the patches.
+
+Neighboring matches are aggregated using a fixed $3\times3$ diagonal kernel $K=\operatorname{diag}(1,1,1)$. For one flattening order, define
+\begin{equation}
+[\mathcal{T}(S)]_{i,j}=\sum_{\delta=-1}^{1}S_{i+\delta,j+\delta},
+\label{eq:cam_diagonal_aggregation}
+\end{equation}
+with zero values outside the matrix index range. The permutation $\mathcal{P}$ reshapes the matrix into a candidate--query layout of size $(h,w,h,w)$, exchanges height and width on both sides, and flattens the result back into a matrix. Applying aggregation twice gives
+\begin{equation}
+\overline S=\mathcal{P}^{-1}\!\left[
+\mathcal{T}\!\left(\mathcal{P}\!\left(\mathcal{T}(S)\right)\right)\right].
+\label{eq:cam_affinity_fusion}
+\end{equation}
+This operation accumulates neighboring affinities under two grid traversal orders using fixed kernel weights. Index adjacency follows the flattening order, including transitions across row boundaries. The candidate set continues to cover the entire feature map.
+
+We use the module without an external occlusion mask. For each query position $p$, attention is normalized over candidate positions:
+\begin{equation}
+A_{q,p}=\frac{\exp(\lambda\overline S_{q,p})}
+{\sum_{j=1}^{N}\exp(\lambda\overline S_{j,p})},
+\qquad \lambda=10,
+\label{eq:cam_attention}
+\end{equation}
+so that $\sum_{q=1}^{N}A_{q,p}=1$. The fixed coefficient $\lambda$ sets the scale of the scores supplied to Softmax.
+
+\subsubsection{Weighted Reconstruction and Decoder Interface}
+
+The weights associated with candidate position $q$ are reshaped into a map $A_q\in\mathbb{R}^{h\times w}$. Using $R_q$ as the dynamic reconstruction kernel yields
+\begin{equation}
+Y=\frac14\sum_{q=1}^{N}
+\operatorname{ConvTranspose2D}(A_q;R_q,s=2,a=1).
+\label{eq:cam_reconstruction}
+\end{equation}
+The transposed convolution uses a $4\times4$ kernel, stride 2, padding 1, and output padding 0. Each candidate patch contributes according to its weights at query positions, and overlapping responses are summed. The coefficient $1/4$ is the fixed scaling used by the implementation and is also applied at boundary positions.
+
+The output length along one spatial axis is $(h-1)\times2-2+4=2h$. Under the adopted size conditions,
+\begin{equation}
+F_3'=Y\in\mathbb{R}^{B\times320\times H_3\times W_3}.
+\label{eq:cam_output}
+\end{equation}
+The reconstruction directly supplies the third-stage decoder input. Both matching and reconstruction kernels are generated from input patches, while attention varies with the input content.
+
+CAM supplies a weighted combination of features from candidates across the feature map, complementing the local aggregation performed by AMSE along fixed axes at multiple scales. The decoder combines these representations with features from other encoder stages. Association quality depends on patch discriminability; segmentation experiments assess its effects on repeated elements and scenes with complex occlusion.

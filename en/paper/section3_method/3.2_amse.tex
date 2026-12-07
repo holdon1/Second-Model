@@ -1,0 +1,47 @@
+\subsection{Axial Multi-scale Structural Enhancement Module}
+\label{sec:amse}
+
+Ribbon windows, floor divisions, columns, and door frames exhibit different axial extensions in building facades. Aggregating local features for these structures requires sampling neighborhoods with different orientations and spatial extents. We introduce an Axial Multi-scale Structural Enhancement (AMSE) module at the second encoder stage. Four parallel depthwise convolution branches aggregate features along two directions at two sampling scales, followed by channel fusion to generate a residual update. The relatively high spatial resolution of the second stage supports this local directional processing before decoding.
+
+\subsubsection{Directional Sampling at Multiple Scales}
+
+Let the input be the second-stage feature map
+\begin{equation}
+X=F_2\in\mathbb{R}^{B\times C\times H_2\times W_2},\qquad C=128,
+\label{eq:amse_input}
+\end{equation}
+Here, $B$ denotes the batch size; $H_2$ and $W_2$ denote height and width. Kernels of sizes $3\times7$ and $7\times3$ define horizontally and vertically extended sampling regions, respectively. For each direction, the kernel size remains fixed while the dilation along its major axis takes values $s\in\{1,2\}$:
+\begin{align}
+U_h^{(s)}&=\phi\!\left(\operatorname{DWConv}_{3\times7}^{(1,s)}(X)\right),
+\label{eq:amse_horizontal}\\
+U_v^{(s)}&=\phi\!\left(\operatorname{DWConv}_{7\times3}^{(s,1)}(X)\right),
+\label{eq:amse_vertical}
+\end{align}
+Here, $\operatorname{DWConv}_{k_h\times k_w}^{(d_h,d_w)}$ denotes depthwise convolution with kernel size $k_h\times k_w$ and dilation $(d_h,d_w)$, and $\phi$ denotes GELU. All four branches receive $X$ directly and perform spatial aggregation independently within each channel.
+
+Along one spatial axis, a kernel of size $k$ with dilation $d$ spans $(k-1)d+1$ positions. The horizontal and vertical branches therefore have the following sampling spans on the current feature grid:
+\begin{equation}
+R_h^{(s)}=3\times(6s+1),\qquad
+R_v^{(s)}=(6s+1)\times3.
+\label{eq:amse_span}
+\end{equation}
+For $s=1$, these spans are $3\times7$ and $7\times3$; for $s=2$, they are $3\times13$ and $13\times3$. Each kernel retains 21 sampling locations. Increasing dilation expands the span by increasing the sampling interval along the major axis while keeping the orthogonal span at 3. These settings provide compact and extended directional neighborhoods at the same feature level for subsequent combination.
+
+All branches use stride 1 and replication padding. The padding amounts along height and width are $(1,3s)$ for horizontal branches and $(3s,1)$ for vertical branches. Each output thus has shape $B\times C\times H_2\times W_2$. The fixed sampling axes define the directional preference of each branch.
+
+\subsubsection{Channel Fusion and Residual Update}
+
+The four outputs are concatenated along the channel dimension:
+\begin{equation}
+U=\operatorname{Concat}\!\left(U_h^{(1)},U_h^{(2)},U_v^{(1)},U_v^{(2)}\right),
+\label{eq:amse_concat}
+\end{equation}
+where $U\in\mathbb{R}^{B\times4C\times H_2\times W_2}$. A $1\times1$ convolution combines channels across directions and scales and projects them back to $C$ channels, followed by batch normalization:
+\begin{equation}
+\Delta_2=\operatorname{BN}\!\left(\mathcal{P}_{1\times1}(U)\right),
+\qquad F_2'=X+\Delta_2.
+\label{eq:amse_output}
+\end{equation}
+Here, $\mathcal{P}_{1\times1}$ maps $4C$ channels to $C$, and the residual coefficient is 1. Depthwise convolution performs directional sampling within each channel, pointwise convolution combines information across channels, and the identity path preserves the input features.
+
+AMSE preserves the channel count and spatial dimensions of $F_2$, allowing its output to enter the original decoder's second-stage projection directly. It supplies local features along two fixed axes at two spatial spans, combining directional and scale information before decoding. Its effects on individual categories and component contours are evaluated experimentally.

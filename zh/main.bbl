@@ -1,0 +1,91 @@
+\begin{thebibliography}{10}
+
+\bibitem{liu2017deepfacade}
+H.~Liu, J.~Zhang, J.~Zhu, and S.~C.~H. Hoi, ``{DeepFacade}: A deep learning approach to facade parsing,'' in {\em Proceedings of the Twenty-Sixth International Joint Conference on Artificial Intelligence}, pp.~2301--2307, 2017.
+
+\bibitem{dai2021residential}
+M.~Dai, W.~O.~C. Ward, G.~Meyers, D.~Densley~Tingley, and M.~Mayfield, ``Residential building facade segmentation in the urban environment,'' {\em Building and Environment}, vol.~199, p.~107921, 2021.
+
+\bibitem{wang2024improving}
+B.~Wang, J.~Zhang, R.~Zhang, Y.~Li, L.~Li, and Y.~Nakashima, ``Improving facade parsing with vision transformers and line integration,'' {\em Advanced Engineering Informatics}, vol.~60, p.~102463, 2024.
+
+\bibitem{xie2021segformer}
+E.~Xie, W.~Wang, Z.~Yu, A.~Anandkumar, J.~M. Alvarez, and P.~Luo, ``{SegFormer}: Simple and efficient design for semantic segmentation with transformers,'' in {\em Advances in Neural Information Processing Systems}, vol.~34, 2021.
+
+\bibitem{tao2022element}
+Y.~Tao, Y.-T. Zhang, and X.-J. Chen, ``Element-arrangement context network for facade parsing,'' {\em Journal of Computer Science and Technology}, vol.~37, no.~3, pp.~652--665, 2022.
+
+\bibitem{zhang2024occfacade}
+Y.~Zhang, D.~Yue, X.~Liu, S.~Zou, W.~Fan, and Z.~Liu, ``{OccFa\c{c}ade}: Enabling precise building fa\c{c}ade parsing in large urban scenes with occlusion,'' {\em International Journal of Remote Sensing}, vol.~45, no.~18, pp.~6651--6674, 2024.
+
+\bibitem{zhong2025distinctive}
+Y.~Zhong, J.~Jiang, W.~Quan, M.~Zhao, and D.-m. Yan, ``Distinctive learning of latent space feature for occlusion-aware facade parsing,'' {\em Building and Environment}, vol.~279, p.~112955, 2025.
+
+\bibitem{xu2023pidnet}
+J.~Xu, Z.~Xiong, and S.~P. Bhattacharyya, ``{PIDNet}: A real-time semantic segmentation network inspired by {PID} controllers,'' in {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pp.~19529--19539, 2023.
+
+\bibitem{tan2022semantic}
+H.~Tan, S.~Wu, and J.~Pi, ``Semantic diffusion network for semantic segmentation,'' in {\em Advances in Neural Information Processing Systems}, vol.~35, 2022.
+
+\bibitem{rocco2018neighbourhood}
+I.~Rocco, M.~Cimpoi, R.~Arandjelovi\'{c}, A.~Torii, T.~Pajdla, and J.~Sivic, ``Neighbourhood consensus networks,'' in {\em Advances in Neural Information Processing Systems}, vol.~31, 2018.
+
+\bibitem{long2015fully}
+J.~Long, E.~Shelhamer, and T.~Darrell, ``Fully convolutional networks for semantic segmentation,'' in {\em Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pp.~3431--3440, 2015.
+
+\bibitem{femiani2018facade}
+J.~Femiani, W.~R. Para, N.~Mitra, and P.~Wonka, ``Facade segmentation in the wild,'' 2018.
+\newblock arXiv preprint.
+
+\bibitem{ma2021pyramid}
+W.~Ma, W.~Ma, S.~Xu, and H.~Zha, ``Pyramid {ALKNet} for semantic parsing of building facade image,'' {\em IEEE Geoscience and Remote Sensing Letters}, vol.~18, no.~6, pp.~1009--1013, 2021.
+
+\bibitem{cai2023efficientvit}
+H.~Cai, J.~Li, M.~Hu, C.~Gan, and S.~Han, ``{EfficientViT}: Lightweight multi-scale attention for high-resolution dense prediction,'' in {\em Proceedings of the IEEE/CVF International Conference on Computer Vision}, pp.~17302--17313, 2023.
+
+\bibitem{yan2024multiscale}
+H.~Yan, M.~Wu, and C.~Zhang, ``Multi-scale representations by varying window attention for semantic segmentation,'' in {\em International Conference on Learning Representations}, 2024.
+
+\bibitem{shim2023feedformer}
+J.-h. Shim, H.~Yu, K.~Kong, and S.-J. Kang, ``{FeedFormer}: Revisiting transformer decoder for efficient semantic segmentation,'' in {\em Proceedings of the AAAI Conference on Artificial Intelligence}, vol.~37, pp.~2263--2271, 2023.
+
+\bibitem{fu2025segman}
+Y.~Fu, M.~Lou, and Y.~Yu, ``{SegMAN}: Omni-scale context modeling with state space models and local attention for semantic segmentation,'' in {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pp.~19077--19087, 2025.
+
+\bibitem{chen2024freqfusion}
+L.~Chen, Y.~Fu, L.~Gu, C.~Yan, T.~Harada, and G.~Huang, ``Frequency-aware feature fusion for dense image prediction,'' {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol.~46, no.~12, pp.~10763--10780, 2024.
+
+\bibitem{chen2024deanet}
+Z.~Chen, Z.~He, and Z.-M. Lu, ``{DEA-Net}: Single image dehazing based on detail-enhanced convolution and content-guided attention,'' {\em IEEE Transactions on Image Processing}, vol.~33, pp.~1002--1015, 2024.
+
+\bibitem{zhong2026facade}
+Y.~Zhong, Y.~Huang, W.~Quan, D.-M. Yan, J.~Jiang, and Y.~Wei, ``Facade parsing via joint structural priors and phased deep learning,'' {\em Neurocomputing}, vol.~663, p.~132064, 2026.
+
+\bibitem{cho2023cats}
+S.~Cho, S.~Hong, and S.~Kim, ``{CATs++}: Boosting cost aggregation with convolutions and transformers,'' {\em IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol.~45, no.~6, pp.~7174--7194, 2023.
+
+\bibitem{jiang2025semmatcher}
+Q.~Jiang, X.~Lu, D.~Liang, and S.~Du, ``{SemMatcher}: Semantic-aware feature matching with neighborhood consensus,'' {\em Journal of Visual Communication and Image Representation}, vol.~113, p.~104611, 2025.
+
+\bibitem{yu2018generative}
+J.~Yu, Z.~Lin, J.~Yang, X.~Shen, X.~Lu, and T.~S. Huang, ``Generative image inpainting with contextual attention,'' in {\em Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pp.~5505--5514, 2018.
+
+\bibitem{riemenschneider2014learning}
+H.~Riemenschneider, A.~B{\'o}dis-Szomor{\'u}, J.~Weissenberg, and L.~Van~Gool, ``Learning where to classify in multi-view semantic segmentation,'' in {\em Computer Vision -- ECCV 2014}, pp.~516--532, 2014.
+
+\bibitem{xu2025highresolution}
+S.~Xu, F.~Wu, J.~Cheng, and W.~Yang, ``High resolution building facade dataset for facade elements parsing,'' {\em Data in Brief}, vol.~62, p.~111950, 2025.
+
+\bibitem{xu2025hznudataset}
+S.~Xu, ``{Hznu Facade Dataset}.'' Mendeley Data, Version 1, 2025.
+
+\bibitem{zhao2017pspnet}
+H.~Zhao, J.~Shi, X.~Qi, X.~Wang, and J.~Jia, ``Pyramid scene parsing network,'' in {\em Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pp.~2881--2890, 2017.
+
+\bibitem{strudel2021segmenter}
+R.~Strudel, R.~Garcia, I.~Laptev, and C.~Schmid, ``{Segmenter}: Transformer for semantic segmentation,'' in {\em Proceedings of the IEEE/CVF International Conference on Computer Vision}, pp.~7262--7272, 2021.
+
+\bibitem{zhu2026glnet}
+X.~Zhu, F.~Wu, J.~Cheng, W.~Qin, H.~Ma, and S.~Xu, ``Accurate facade parsing based on new facade dataset,'' {\em Advanced Engineering Informatics}, vol.~72, p.~104438, 2026.
+
+\end{thebibliography}

@@ -1,0 +1,7 @@
+\subsection{Implementation Notes Before Finalization}
+\begin{itemize}
+\item \textbf{The final F3 update remains unspecified.} The original module returns \texttt{(Y, flow)} and does not implement an input residual connection, residual scaling, or an output projection.
+\item \textbf{The shape derivation assumes }\texttt{**rate=2**}\textbf{ and even spatial dimensions.} The current reconstruction code should not be described as supporting arbitrary sizes or downsampling factors.
+\item \textbf{Batch-specific masking requires correction.} The implementation uses \texttt{m[0]}, applying the first sample’s candidate-validity mask to the entire batch.
+\item \textbf{ContextualAttention is an existing mechanism.} Its integration should be distinguished from an original contribution, and improvements in facade segmentation should only be claimed after experimental validation.
+\end{itemize}

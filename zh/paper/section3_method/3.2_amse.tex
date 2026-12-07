@@ -1,0 +1,47 @@
+\subsection{轴向多尺度结构增强模块}
+\label{sec:amse}
+
+建筑立面中的带状窗、楼层分隔线、立柱和门框具有不同的轴向延伸形态。对这些结构进行局部特征聚合，既需要考虑水平与垂直方向的差异，也需要覆盖不同的空间范围。本文在第二阶段特征上引入轴向多尺度结构增强模块（Axial Multi-scale Structural Enhancement，AMSE），以四个并行深度卷积分支分别组织两种方向、两种采样尺度的邻域信息，再通过通道融合生成残差更新。第二阶段保留了相对较高的空间分辨率，适合在解码前补充这类局部方向信息。
+
+\subsubsection{方向与尺度联合采样}
+
+设输入为第二阶段特征
+\begin{equation}
+X=F_2\in\mathbb{R}^{B\times C\times H_2\times W_2},\qquad C=128,
+\label{eq:amse_input}
+\end{equation}
+其中，$B$ 为批次大小，$H_2$ 和 $W_2$ 为空间尺寸。模块采用 $3\times7$ 和 $7\times3$ 的各向异性卷积核，分别形成沿水平和垂直方向延伸的采样区域。在每个方向上，保持核尺寸不变，将长轴的膨胀率设为 $s\in\{1,2\}$，得到
+\begin{align}
+U_h^{(s)}&=\phi\!\left(\operatorname{DWConv}_{3\times7}^{(1,s)}(X)\right),
+\label{eq:amse_horizontal}\\
+U_v^{(s)}&=\phi\!\left(\operatorname{DWConv}_{7\times3}^{(s,1)}(X)\right),
+\label{eq:amse_vertical}
+\end{align}
+其中，$\operatorname{DWConv}_{k_h\times k_w}^{(d_h,d_w)}$ 表示核尺寸为 $k_h\times k_w$、膨胀率为 $(d_h,d_w)$ 的深度卷积；$\phi$ 为 GELU 激活函数。四个分支均直接接收 $X$，按通道独立执行空间聚合。
+
+对于核尺寸 $k$、膨胀率 $d$ 的一个空间轴，采样覆盖长度为 $(k-1)d+1$。因此，水平与垂直分支在当前特征网格上的覆盖尺寸分别为
+\begin{equation}
+R_h^{(s)}=3\times(6s+1),\qquad
+R_v^{(s)}=(6s+1)\times3.
+\label{eq:amse_span}
+\end{equation}
+当 $s=1$ 时，覆盖尺寸分别为 $3\times7$ 和 $7\times3$；当 $s=2$ 时，分别为 $3\times13$ 和 $13\times3$。每个分支的卷积核仍包含 21 个采样位置。较大的膨胀率通过增加长轴采样间隔扩大覆盖范围，同时保持正交轴的覆盖长度为 3。该设置在同一特征层上提供紧凑与扩展的方向邻域，供后续融合选择和组合。
+
+各分支的卷积步长均为 1，并采用边界复制填充。水平分支在高度和宽度上的填充量分别为 $(1,3s)$，垂直分支为 $(3s,1)$，从而使四路输出均具有 $B\times C\times H_2\times W_2$ 的尺寸。这里的方向性由固定采样轴定义，分支输出属于方向特征响应。
+
+\subsubsection{通道融合与残差更新}
+
+将四路特征沿通道维度拼接：
+\begin{equation}
+U=\operatorname{Concat}\!\left(U_h^{(1)},U_h^{(2)},U_v^{(1)},U_v^{(2)}\right),
+\label{eq:amse_concat}
+\end{equation}
+其中 $U\in\mathbb{R}^{B\times4C\times H_2\times W_2}$。随后，使用 $1\times1$ 卷积将不同方向与尺度的通道信息映射回 $C$ 维，并进行批归一化：
+\begin{equation}
+\Delta_2=\operatorname{BN}\!\left(\mathcal{P}_{1\times1}(U)\right),
+\qquad F_2'=X+\Delta_2.
+\label{eq:amse_output}
+\end{equation}
+其中，$\mathcal{P}_{1\times1}$ 的通道映射为 $4C\rightarrow C$，残差系数取 1。深度卷积负责各通道内的方向采样，逐点卷积负责跨通道组合，输入信息则通过恒等路径保留。
+
+AMSE 输出与 $F_2$ 具有相同的通道数和空间尺寸，可直接接入原解码器的第二阶段投影层。其结构作用是提供两种固定轴向、两种覆盖范围的局部特征，使方向与尺度信息在解码前完成组合；对具体类别和构件轮廓的影响通过后续实验评估。

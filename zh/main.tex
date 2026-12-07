@@ -1,0 +1,27 @@
+\documentclass[12pt]{article}
+% Based on the article layout and package choices of the referenced SSCFNet project.
+% XeLaTeX is required for the bilingual Chinese/English draft.
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx,float,caption}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\graphicspath{{figures/}}
+\title{城市建筑立面语义分割研究（初稿）}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\input{paper/section1_introduction.tex}
+\input{paper/section2_related_work/main.tex}
+\input{paper/section3_method/main.tex}
+\input{paper/section4_experiments/main.tex}
+\input{paper/section5_conclusion/main.tex}
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}
