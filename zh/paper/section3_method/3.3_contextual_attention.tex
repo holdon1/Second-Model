@@ -1,81 +1,96 @@
 \subsection{上下文注意力模块}
-\label{sec:cam}
+建筑立面中的门窗等构件通常具有重复出现的局部结构，为不同位置之间的信息交互提供了依据。局部卷积能够聚合一定空间范围内的结构响应，但其单次操作所覆盖的邻域有限，难以直接利用距离较远的相似构件。针对这一需求，上下文注意力通过特征块之间的匹配建立非局部关联，并利用相关位置的特征重建当前区域的表示。该机制来源于 Yu 等提出的 Contextual Attention，最初用于图像修复中的上下文信息利用。
+\cite{yu2018generative}
 
-立面图像中重复出现的窗户、门和装饰构件，为远距离位置之间的特征关联提供了线索。AMSE 在固定轴向邻域内聚合局部信息，本文进一步在第三阶段引入上下文注意力模块（Contextual Attention Module，CAM），依据特征块内容从全图候选位置获取参考信息。模块采用 Yu 等提出的 Contextual Attention 机制\cite{yu2018generative}，通过低分辨率块匹配、关联分数聚合及原分辨率特征重建，生成用于解码的第三阶段特征。
+\textbf{（1）匹配特征与重建特征的构建}
 
-\subsubsection{匹配与重建特征块}
+为描述模块在第三阶段特征上的计算，设输入为
 
-设输入为
-\begin{equation}
-X=F_3\in\mathbb{R}^{B\times C\times H_3\times W_3},\qquad C=320.
-\label{eq:cam_input}
-\end{equation}
-查询与候选均来自 $X$，匹配降采样倍率固定为 $r=2$。本文采用 $H_3$、$W_3$ 均为偶数的特征尺寸，最近邻降采样得到
-\begin{equation}
-\widetilde X=\mathcal{D}_2(X),\qquad
-h=H_3/2,\quad w=W_3/2,\quad N=hw.
-\label{eq:cam_downsample}
-\end{equation}
-以下省略批次索引。记 $\mathcal{E}_{k,s,a}$ 为核尺寸 $k$、步长 $s$、两侧零填充量 $a$ 的特征块提取操作。在 $\widetilde X$ 上以步长 1 提取 $3\times3$ 块，查询位置 $p$ 对应的展平向量为
-\begin{equation}
-z_p=\operatorname{vec}\!\left(\mathcal{E}_{3,1,1}(\widetilde X)_p\right)
-\in\mathbb{R}^{9C}.
-\label{eq:cam_matching_patch}
-\end{equation}
-候选位置 $q$ 遍历同一网格的全部 $N$ 个位置，对应向量为 $z_q$。同时，从降采样前的 $X$ 提取重建特征块：
-\begin{equation}
-R_q=\mathcal{E}_{4,2,1}(X)_q\in\mathbb{R}^{C\times4\times4}.
-\label{eq:cam_reconstruction_patch}
-\end{equation}
-在上述尺寸条件下，两组特征块均包含 $N$ 个位置，并按相同的网格顺序对应。$3\times3$ 块提供匹配信息，$4\times4$ 块保留重建所需的原分辨率特征。
+\[ X=F_3\in\mathbb{R}^{B\times C\times H_3\times W_3}, \qquad C=320. \tag{1} \]
 
-\subsubsection{全图关联与分数聚合}
+查询特征和候选特征均由 \(X\) 提供。模块首先使用最近邻插值进行降采样：
 
-首先沿候选块的通道与空间维度进行 $L_2$ 归一化，再计算其与查询块的内积：
-\begin{equation}
-\widehat z_q=\frac{z_q}{\max(\lVert z_q\rVert_2,\varepsilon)},\qquad
-S_{q,p}=\widehat z_q^{\mathsf T}z_p,\quad \varepsilon=10^{-4}.
-\label{eq:cam_similarity}
-\end{equation}
-候选块作为由输入生成的动态卷积核，对 $\widetilde X$ 执行卷积，得到 $S\in\mathbb{R}^{N\times N}$。行索引为候选位置，列索引为查询位置。该关联保留了查询块的幅值信息，并通过块内相同相对位置的响应共同确定分数。
+\[ \widetilde X=\mathcal D_r(X), \qquad r=2. \tag{2} \]
 
-为聚合邻近匹配关系，模块采用固定的 $3\times3$ 对角聚合核，其三个对角元素均为 1。对于一种展平顺序，定义
-\begin{equation}
-[\mathcal{T}(S)]_{i,j}=\sum_{\delta=-1}^{1}S_{i+\delta,j+\delta},
-\label{eq:cam_diagonal_aggregation}
-\end{equation}
-其中，超出矩阵索引范围的项取零。再定义 $\mathcal{P}$：将分数矩阵恢复为 $(h,w,h,w)$ 的候选--查询布局，分别交换候选侧与查询侧的高宽轴，再展平为矩阵。两次聚合表示为
-\begin{equation}
-\overline S=\mathcal{P}^{-1}\!\left[
-\mathcal{T}\!\left(\mathcal{P}\!\left(\mathcal{T}(S)\right)\right)\right].
-\label{eq:cam_affinity_fusion}
-\end{equation}
-这一过程在两种网格展开顺序下累加邻近分数，融合核保持固定。其索引邻接关系由展平顺序定义，跨行连接处也遵循该顺序。候选集合始终覆盖全图。
+当 \(H_3\) 和 \(W_3\) 均为偶数时，降采样后的空间尺寸为
 
-本文使用无外部遮挡掩码的设置。对每个查询位置 $p$，沿候选维度计算注意力权重：
-\begin{equation}
-A_{q,p}=\frac{\exp(\lambda\overline S_{q,p})}
-{\sum_{j=1}^{N}\exp(\lambda\overline S_{j,p})},
-\qquad \lambda=10,
-\label{eq:cam_attention}
-\end{equation}
-满足 $\sum_{q=1}^{N}A_{q,p}=1$。参数 $\lambda$ 为固定分数缩放系数，控制输入 Softmax 的分数尺度。
+\[ h=\frac{H_3}{2}, \qquad w=\frac{W_3}{2}. \]
 
-\subsubsection{加权重建与解码接口}
+在 \(\widetilde X\) 上，以步长 1、零填充 1 提取 \(3\times3\) 特征块。省略批次索引，将位置 \(p\) 的特征块展平为
 
-将候选位置 $q$ 对应的权重恢复为二维图 $A_q\in\mathbb{R}^{h\times w}$，并以 $R_q$ 作为动态重建核执行转置卷积：
-\begin{equation}
-Y=\frac14\sum_{q=1}^{N}
-\operatorname{ConvTranspose2D}(A_q;R_q,s=2,a=1).
-\label{eq:cam_reconstruction}
-\end{equation}
-其中，转置卷积的核尺寸为 $4\times4$，步长为 2，填充为 1，输出填充为 0。各候选块按照查询位置上的权重参与重建，重叠位置的响应相加。系数 $1/4$ 沿用该实现的固定缩放，边界位置同样使用这一系数。
+\[ z_p= \operatorname{vec} \left(\mathcal E_{3,1,1}(\widetilde X)_p\right) \in\mathbb{R}^{9C}, \tag{3} \]
 
-单个空间轴的输出长度为 $(h-1)\times2-2+4=2h$，因此在本文尺寸设置下有
-\begin{equation}
-F_3'=Y\in\mathbb{R}^{B\times320\times H_3\times W_3}.
-\label{eq:cam_output}
-\end{equation}
-重建结果直接作为解码器的第三阶段输入。匹配核与重建核均由输入特征块生成，注意力分布随输入内容变化。
+其中，\(\mathcal E_{k,s,a}\) 表示核尺寸为 \(k\)、步长为 \(s\)、填充为 \(a\) 的特征块提取操作。候选位置遍历整个 \(h\times w\) 网格，候选数量为 \(N=hw\)。
 
-CAM 为解码特征提供来自全图候选位置的加权组合，AMSE 则提供局部固定轴向的多尺度聚合。两者分别组织局部采样和非局部内容关联，在解码阶段融合为多层级表示。关联质量取决于特征块的可区分性，其在重复构件及复杂遮挡场景中的作用由分割实验检验。
+与此同时，模块从降采样前的 \(X\) 中，以核尺寸 4、步长 2 和填充 1 提取重建特征块：
+
+\[ R_q=\mathcal E_{4,2,1}(X)_q \in\mathbb{R}^{C\times4\times4}. \tag{4} \]
+
+两组特征块承担不同职责：降采样后的 \(3\times3\) 特征块用于计算关联，原分辨率上的 \(4\times4\) 特征块用于输出重建。
+
+\textbf{（2）全图特征块关联}
+
+对于候选位置 \(q\)，首先对其特征块进行归一化：
+
+\[ \widehat z_q= \frac{z_q} {\max\left(\|z_q\|_2,\varepsilon\right)}, \qquad \varepsilon=10^{-4}. \tag{5} \]
+
+随后，查询位置 \(p\) 与候选位置 \(q\) 的关联分数定义为
+
+\[ S_{q,p}=\widehat z_q^{\mathsf T}z_p. \tag{6} \]
+
+实现中，将归一化后的候选特征块作为动态卷积核，对查询特征图执行卷积，从而同时获得各查询位置与所有候选块之间的关联。
+
+式（6）同时考虑局部邻域内不同相对位置的特征响应。候选块可以位于整幅匹配特征图中的任意位置。
+
+\textbf{（3）关联分数的邻域传播}
+
+为使相邻位置的匹配关系能够相互提供支持，模块对关联矩阵执行两次固定核融合。令
+
+\[ S\in\mathbb{R}^{N\times N}, \]
+
+其中行索引表示候选位置，列索引表示查询位置。定义对角方向的分数聚合操作：
+
+\[ [\mathcal T(S)]_{i,j} = \sum_{\delta=-1}^{1} S_{i+\delta,j+\delta}, \tag{7} \]
+
+矩阵范围之外的项取零。该操作对应使用 \(3\times3\) 单位矩阵作为卷积核，对关联矩阵进行卷积。
+
+记 \(\mathcal P\) 为索引重排操作：先将关联矩阵恢复为候选与查询的四维空间布局，再分别交换两侧网格的高、宽轴，最后重新展平。融合后的分数为
+
+\[ \overline S = \mathcal P^{-1} \left[ \mathcal T \left( \mathcal P\bigl(\mathcal T(S)\bigr) \right) \right]. \tag{8} \]
+
+两次聚合使匹配分数能够吸收两种网格展开顺序下的邻近关联信息。这一过程作用于关联分数，不会将候选范围限制为某一行或某一列；所使用的融合核固定，不参与学习。
+
+\textbf{（4）关联权重计算}
+
+在不提供遮挡掩码的情况下，模块沿候选维度执行 Softmax：
+
+\[ A_{q,p} = \frac{\exp\left(\lambda\overline S_{q,p}\right)} {\displaystyle\sum_{j=1}^{N} \exp\left(\lambda\overline S_{j,p}\right)}, \qquad \lambda=10. \tag{9} \]
+
+其中，\(\lambda\) 为固定的分数放大系数。对于每个查询位置 \(p\)，有
+
+\[ \sum_{q=1}^{N}A_{q,p}=1. \]
+
+令 \(m_q\in\{0,1\}\) 表示候选块是否可用，其实际计算为
+
+\[ A_{q,p} = m_q \frac{ \exp\left(\lambda m_q\overline S_{q,p}\right) }{ \displaystyle\sum_{j=1}^{N} \exp\left(\lambda m_j\overline S_{j,p}\right) }. \tag{10} \]
+
+
+
+\textbf{（5）原分辨率特征重建}
+
+获得关联权重后，模块使用原分辨率候选块 \(R_q\) 重建输出。将每个候选位置对应的权重恢复为二维图
+
+\[ A_q\in\mathbb{R}^{h\times w}, \]
+
+则输出可表示为
+
+\[ Y= \frac{1}{4} \sum_{q=1}^{N} \operatorname{ConvTranspose2D} \left( A_q;\, R_q,\, s=2,\, a=1 \right). \tag{11} \]
+
+其中，\(R_q\) 作为由输入特征生成的转置卷积核，将候选块按关联权重放置到相应查询区域，重叠位置的响应进行累加。
+
+在上述尺寸条件下，输出保持为
+
+\[ Y\in\mathbb{R}^{B\times320\times H_3\times W_3}. \tag{12} \]
+
+该过程没有独立的可学习查询、键和值投影。用于匹配及重建的卷积核均由输入特征块生成，关联权重也随输入内容变化。
+

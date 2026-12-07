@@ -44,30 +44,32 @@
 \@writefile{toc}{\contentsline {section}{\numberline {3}方法}{6}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}整体框架}{6}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:overall_architecture}{{3.1}{6}{整体框架}{subsection.3.1}{}}
-\newlabel{eq:hierarchical_features}{{2}{7}{整体框架}{equation.2}{}}
-\newlabel{eq:spatial_resolution}{{4}{7}{整体框架}{equation.4}{}}
-\newlabel{eq:feature_enhancement}{{5}{8}{整体框架}{equation.5}{}}
-\newlabel{eq:feature_alignment}{{6}{8}{整体框架}{equation.6}{}}
-\newlabel{eq:segmentation_prediction}{{8}{8}{整体框架}{equation.8}{}}
-\newlabel{eq:segmentation_map}{{10}{9}{整体框架}{equation.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}轴向多尺度结构增强模块}{9}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:amse-zh}{{3.2}{9}{轴向多尺度结构增强模块}{subsection.3.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}轴向多尺度结构提取}{10}{subsubsection.3.2.1}\protected@file@percent }
-\newlabel{eq:amse_input}{{11}{10}{轴向多尺度结构提取}{equation.11}{}}
-\newlabel{eq:amse_horizontal}{{12}{10}{轴向多尺度结构提取}{equation.12}{}}
-\newlabel{eq:amse_vertical}{{13}{10}{轴向多尺度结构提取}{equation.13}{}}
-\newlabel{eq:amse_receptive_field}{{14}{10}{轴向多尺度结构提取}{equation.14}{}}
+\citation{xie2021segformer}
+\citation{xie2021segformer}
+\newlabel{eq:hierarchical_features}{{1}{7}{整体框架}{equation.1}{}}
+\newlabel{eq:feature_enhancement}{{2}{7}{整体框架}{equation.2}{}}
+\newlabel{eq:feature_alignment}{{3}{8}{整体框架}{equation.3}{}}
+\newlabel{eq:segmentation_prediction}{{4}{8}{整体框架}{equation.4}{}}
+\newlabel{eq:segmentation_map}{{5}{8}{整体框架}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}轴向多尺度结构增强模块}{8}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:amse}{{3.2}{8}{轴向多尺度结构增强模块}{subsection.3.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}方向与尺度联合采样}{8}{subsubsection.3.2.1}\protected@file@percent }
+\newlabel{eq:amse_input}{{6}{8}{方向与尺度联合采样}{equation.6}{}}
+\newlabel{eq:amse_horizontal}{{7}{9}{方向与尺度联合采样}{equation.7}{}}
+\newlabel{eq:amse_vertical}{{8}{9}{方向与尺度联合采样}{equation.8}{}}
+\newlabel{eq:amse_span}{{9}{9}{方向与尺度联合采样}{equation.9}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}通道融合与残差更新}{9}{subsubsection.3.2.2}\protected@file@percent }
+\newlabel{eq:amse_concat}{{10}{9}{通道融合与残差更新}{equation.10}{}}
 \citation{yu2018generative}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}多尺度方向特征融合}{11}{subsubsection.3.2.2}\protected@file@percent }
-\newlabel{eq:amse_concat}{{15}{11}{多尺度方向特征融合}{equation.15}{}}
-\newlabel{eq:amse_output}{{16}{11}{多尺度方向特征融合}{equation.16}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}上下文注意力模块}{12}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:amse_output}{{11}{10}{通道融合与残差更新}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}上下文注意力模块}{10}{subsection.3.3}\protected@file@percent }
 \citation{riemenschneider2014learning}
+\@writefile{toc}{\contentsline {section}{\numberline {4}实验}{13}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}数据集}{13}{subsection.4.1}\protected@file@percent }
 \citation{wang2024improving}
-\@writefile{toc}{\contentsline {section}{\numberline {4}实验}{15}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}数据集}{15}{subsection.4.1}\protected@file@percent }
 \citation{xu2025highresolution}
 \citation{xu2025hznudataset}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}实验设置和评估指标}{14}{subsection.4.2}\protected@file@percent }
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
 \citation{liu2017deepfacade}
@@ -75,7 +77,6 @@
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}实验设置和评估指标}{16}{subsection.4.2}\protected@file@percent }
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
 \citation{liu2017deepfacade}
@@ -93,14 +94,14 @@
 \bibstyle{ieeetr}
 \bibdata{references}
 \bibcite{liu2017deepfacade}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的定量比较}{17}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的定量比较}{15}{subsection.4.3}\protected@file@percent }
 \bibcite{dai2021residential}{2}
 \bibcite{wang2024improving}{3}
 \bibcite{xie2021segformer}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}分割结果定性比较}{18}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模块消融实验}{18}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}模型复杂度与推理效率}{18}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{18}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}分割结果定性比较}{16}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模块消融实验}{16}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}模型复杂度与推理效率}{16}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{16}{section.5}\protected@file@percent }
 \bibcite{tao2022element}{5}
 \bibcite{zhang2024occfacade}{6}
 \bibcite{zhong2025distinctive}{7}
@@ -126,4 +127,4 @@
 \bibcite{zhao2017pspnet}{27}
 \bibcite{strudel2021segmenter}{28}
 \bibcite{zhu2026glnet}{29}
-\gdef \@abspage@last{22}
+\gdef \@abspage@last{20}

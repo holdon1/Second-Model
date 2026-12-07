@@ -1,51 +1,139 @@
+
 \subsection{Overall Framework}
 \label{sec:overall_architecture}
 
-We build a facade semantic segmentation network on SegFormer with a MiT-B2 encoder\cite{xie2021segformer}, combining local axial sampling with global patch association. An Axial Multi-scale Structural Enhancement module (AMSE) processes the second-stage features along two directions at two spatial spans. A Contextual Attention Module (CAM) processes the third-stage features through content matching and weighted reconstruction to retrieve nonlocal references. These outputs enter the original lightweight MLP decoder together with the first- and fourth-stage features to generate pixelwise predictions. Sections~\ref{sec:amse} and~\ref{sec:cam} describe the two modules.
+Building facades exhibit distinct spatial patterns, characterized
+by the horizontal and vertical extension of individual elements
+and the repetition of similar elements across spatially separated
+regions. Motivated by these characteristics, we propose a facade
+semantic segmentation network that integrates local axial
+structural modeling with non-local contextual modeling.
+The overall architecture is illustrated in
+Fig.~\ref{fig:overall_architecture}.
+The network consists of a hierarchical Transformer encoder,
+an Axial Multi-scale Structural Enhancement (AMSE) module,
+a Contextual Attention Module (CAM), and a lightweight MLP
+decoder. AMSE enhances the local structural representation
+of facade elements by aggregating axial features at multiple
+spatial scales, while CAM establishes content-based associations
+between spatially separated regions through patch matching
+and contextual reconstruction. The resulting features are
+integrated with the remaining hierarchical encoder representations
+to produce pixel-wise semantic predictions.
 
-\subsubsection{Hierarchical Encoding and Feature Processing}
+Given an input image
+$I\in\mathbb{R}^{B\times3\times H\times W}$,
+the encoder adopts the MiT-B2 architecture
+\cite{xie2021segformer} and progressively extracts hierarchical
+features at four spatial scales through successive encoding
+stages:
 
-Given an image $I\in\mathbb{R}^{B\times3\times H\times W}$, MiT-B2 extracts four feature stages in sequence:
 \begin{equation}
-\{F_1,F_2,F_3,F_4\}=\mathcal{E}_{\mathrm{MiT-B2}}(I),\qquad
+\{F_1,F_2,F_3,F_4\}
+=\mathcal{E}_{\mathrm{MiT-B2}}(I),
+\qquad
 F_i\in\mathbb{R}^{B\times C_i\times H_i\times W_i},
 \label{eq:hierarchical_features}
 \end{equation}
-with channel counts $(C_1,C_2,C_3,C_4)=(64,128,320,512)$. We use input heights and widths divisible by 64. The four stages then have spatial resolutions of $1/4$, $1/8$, $1/16$, and $1/32$ of the input, and the third-stage dimensions satisfy CAM's even-size requirement.
 
-After hierarchical encoding, the two modules process $F_2$ and $F_3$ separately. AMSE concatenates and projects four directional sampling outputs to generate a shape-preserving update $\mathcal{R}_{\mathrm{AMSE}}(F_2)$. CAM reconstructs the third-stage representation using global patch associations. The decoder inputs are
+where $B$ denotes the batch size, and $H$ and $W$ represent
+the height and width of the input image, respectively.
+The channel dimensions of the four stages are
+$(C_1,C_2,C_3,C_4)=(64,128,320,512)$,
+with corresponding spatial resolutions of $1/4$, $1/8$,
+$1/16$, and $1/32$ of the input resolution.
+The input height and width are set to multiples of 64
+to satisfy the spatial requirements of hierarchical feature
+extraction and contextual reconstruction.
+
+AMSE and CAM are applied to the outputs of the second
+and third encoding stages, respectively.
+The relatively high spatial resolution of the second-stage
+features $F_2$ provides spatial details for modeling the
+local directional structures of facade elements.
+AMSE enhances these structural representations by aggregating
+horizontal and vertical features over different spatial spans.
+The third-stage features $F_3$ contain richer semantic
+information while retaining spatial layout, providing a
+suitable representation for matching facade elements at
+different locations. Applying CAM at this stage enables
+non-local contextual aggregation through feature patch
+associations across the entire feature map, balancing
+spatial granularity with the computational cost of global
+matching. The four feature maps supplied to the decoder
+are formulated as
+
 \begin{equation}
 \begin{aligned}
-\widehat F_1&=F_1,\\
-\widehat F_2&=F_2'=F_2+\mathcal{R}_{\mathrm{AMSE}}(F_2),\\
-\widehat F_3&=F_3'=\mathcal{M}_{\mathrm{CAM}}(F_3)=Y,\\
-\widehat F_4&=F_4.
+\widehat F_1 &= F_1,\\
+\widehat F_2 &= F_2'
+              = F_2+\mathcal{R}_{\mathrm{AMSE}}(F_2),\\
+\widehat F_3 &= F_3'
+              = \mathcal{M}_{\mathrm{CAM}}(F_3),\\
+\widehat F_4 &= F_4,
 \end{aligned}
 \label{eq:feature_enhancement}
 \end{equation}
-AMSE uses a residual coefficient of 1, and the CAM output directly replaces the third-stage features supplied to the decoder. Both modules preserve the corresponding channel counts and spatial dimensions. They operate on the paths from encoder outputs to the decoder; the original feature flow between encoder stages is retained.
 
-\subsubsection{Multilevel Decoding and Prediction}
+where $\mathcal{R}_{\mathrm{AMSE}}$ denotes the residual
+transformation of AMSE, and $\mathcal{M}_{\mathrm{CAM}}$
+denotes the contextual feature reconstruction performed
+by CAM. Both modules preserve the spatial and channel
+dimensions of their respective input features.
+Their outputs are directly supplied to the decoder,
+leaving the hierarchical feature extraction process
+of the encoder unchanged. The detailed architectures
+and computational mechanisms of the two modules are
+presented in Sections~\ref{sec:amse} and~\ref{sec:cam}.
 
-Each stage is independently projected to a common channel dimension $D$ and aligned to $H_1\times W_1$ by bilinear interpolation:
+A lightweight MLP decoder \cite{xie2021segformer}
+integrates the four hierarchical feature maps.
+Each feature map is first projected to a common channel
+dimension $D$ through an independent MLP and subsequently
+aligned to the spatial resolution of the first-stage
+features using bilinear interpolation:
+
 \begin{equation}
-Z_i=\mathcal{U}_{H_1,W_1}\!\left(\operatorname{MLP}_i(\widehat F_i)\right),
+Z_i=
+\mathcal{U}_{H_1,W_1}
+\left(\operatorname{MLP}_i(\widehat F_i)\right),
 \qquad i\in\{1,2,3,4\},
 \label{eq:feature_alignment}
 \end{equation}
-where $H_1=H/4$, $W_1=W/4$, and $\mathcal{U}$ denotes spatial alignment. The first stage retains its resolution, while the remaining stages are upsampled by factors of 2, 4, and 8, giving $Z_i\in\mathbb{R}^{B\times D\times H_1\times W_1}$.
 
-The aligned features are concatenated along channels and processed by the original fusion layer $\mathcal{F}_{\mathrm{fuse}}$ and classification layer $\mathcal{H}_{\mathrm{cls}}$. The resulting responses are resized to the input image dimensions:
+where $H_1=H/4$, $W_1=W/4$, and $\mathcal{U}$ denotes
+spatial resizing.
+The aligned features
+$Z_i\in\mathbb{R}^{B\times D\times H_1\times W_1}$
+are concatenated along the channel dimension and passed
+through a feature fusion layer to integrate spatial details,
+structural information, and semantic context across
+different feature levels.
+The fused features are mapped to semantic classes by a
+classification layer and subsequently upsampled to the
+original image resolution:
+
 \begin{equation}
-L=\mathcal{U}_{H,W}\!\left[
-\mathcal{H}_{\mathrm{cls}}\!\left(
-\mathcal{F}_{\mathrm{fuse}}\!\left(\operatorname{Concat}(Z_1,Z_2,Z_3,Z_4)\right)
+L=\mathcal{U}_{H,W}\left[
+\mathcal{H}_{\mathrm{cls}}\left(
+\mathcal{F}_{\mathrm{fuse}}\left(
+\operatorname{Concat}(Z_1,Z_2,Z_3,Z_4)
+\right)
 \right)\right],
 \label{eq:segmentation_prediction}
 \end{equation}
-where $L\in\mathbb{R}^{B\times K\times H\times W}$ and $K$ is the number of classes. At inference, the predicted class at each pixel is
+
+where $\mathcal{F}_{\mathrm{fuse}}$ and
+$\mathcal{H}_{\mathrm{cls}}$ denote the feature fusion
+and classification layers, respectively, and
+$L\in\mathbb{R}^{B\times K\times H\times W}$
+represents the segmentation logits for $K$ semantic classes.
+The final segmentation map is obtained by assigning
+each pixel to the class with the highest predicted score:
+
 \begin{equation}
-\widehat M_{b,u,v}=\underset{k\in\{1,\ldots,K\}}{\arg\max}\ L_{b,k,u,v}.
+\widehat M_{b,u,v}
+=\underset{k\in\{1,\ldots,K\}}{\arg\max}
+L_{b,k,u,v}.
 \label{eq:segmentation_map}
 \end{equation}
-The decoder jointly uses the original hierarchical features, local directional features from AMSE, and reconstructed features from CAM, combining both module outputs for pixelwise prediction.

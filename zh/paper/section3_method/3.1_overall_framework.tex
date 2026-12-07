@@ -1,51 +1,115 @@
+
 \subsection{整体框架}
 \label{sec:overall_architecture}
 
-本文以采用 MiT-B2 编码器的 SegFormer\cite{xie2021segformer} 为基础，结合局部轴向采样与全图特征块关联，构建建筑立面语义分割网络。网络在第二阶段特征上应用轴向多尺度结构增强模块（AMSE），以两种方向、两种覆盖范围组织局部结构信息；在第三阶段特征上应用上下文注意力模块（CAM），通过内容匹配和加权重建获取非局部参考。处理后的特征与第一、第四阶段特征共同送入原有轻量级 MLP 解码器，生成像素级类别预测。第\ref{sec:amse}节与第\ref{sec:cam}节分别给出两个模块的计算过程。
+建筑立面具有显著的空间结构特征，单个建筑构件通常沿水平
+和垂直方向延伸，相似构件则在不同空间位置重复分布。
+基于这些特点，本文设计了一种结合局部轴向结构建模与
+非局部上下文建模的建筑立面语义分割网络，其整体架构如
+图~\ref{fig:overall_architecture} 所示。
+该网络由层级 Transformer 编码器、轴向多尺度结构增强模块
+（Axial Multi-scale Structural Enhancement，AMSE）、
+上下文注意力模块（Contextual Attention Module，CAM）
+和轻量级 MLP 解码器组成。其中，AMSE 通过不同空间尺度
+下的轴向特征聚合增强建筑构件的局部结构表达，CAM 通过
+特征块匹配与上下文重建建立空间分离区域之间的内容关联。
+两类特征与编码器提取的其他层级特征共同参与解码，实现
+建筑立面的像素级语义预测。
 
-\subsubsection{层级编码与特征处理}
+给定输入图像
+$I\in\mathbb{R}^{B\times3\times H\times W}$，
+编码器采用 MiT-B2 架构 \cite{xie2021segformer}，
+通过四个连续的编码阶段逐步提取具有不同空间分辨率和
+语义层次的特征：
 
-给定图像 $I\in\mathbb{R}^{B\times3\times H\times W}$，MiT-B2 依次提取四阶段特征：
 \begin{equation}
-\{F_1,F_2,F_3,F_4\}=\mathcal{E}_{\mathrm{MiT-B2}}(I),\qquad
+\{F_1,F_2,F_3,F_4\}
+=\mathcal{E}_{\mathrm{MiT-B2}}(I),
+\qquad
 F_i\in\mathbb{R}^{B\times C_i\times H_i\times W_i},
 \label{eq:hierarchical_features}
 \end{equation}
-其中通道数 $(C_1,C_2,C_3,C_4)=(64,128,320,512)$。本文采用高度和宽度均可被 64 整除的输入尺寸，使四阶段空间分辨率依次为输入的 $1/4$、$1/8$、$1/16$、$1/32$，并满足 CAM 对第三阶段偶数尺寸的要求。
 
-在编码器完成层级特征提取后，两个模块分别处理 $F_2$ 与 $F_3$。AMSE 将四路方向采样特征拼接并投影，生成与输入同尺寸的更新量 $\mathcal{R}_{\mathrm{AMSE}}(F_2)$；CAM 则由全图块关联重建第三阶段表示。送入解码器的特征定义为
+其中，$B$ 表示批量大小，$H$ 和 $W$ 分别表示输入图像的
+高度和宽度。四个阶段输出特征的通道数分别为
+$(C_1,C_2,C_3,C_4)=(64,128,320,512)$，
+对应的空间分辨率依次为输入图像的 $1/4$、$1/8$、
+$1/16$ 和 $1/32$。本文将输入图像的高度和宽度设置为
+64 的整数倍，以满足层级特征提取与上下文重建的空间
+尺寸要求。
+
+AMSE 和 CAM 分别部署于编码器第二阶段和第三阶段的
+输出端。第二阶段特征 $F_2$ 具有相对较高的空间分辨率，
+能够为建筑构件的局部方向结构建模提供空间细节。
+AMSE 通过聚合不同覆盖范围内的水平与垂直方向特征，
+增强建筑构件的局部结构表达。第三阶段特征 $F_3$
+具有较丰富的语义信息，同时保留一定的空间布局，
+为不同位置建筑构件之间的特征匹配提供了适宜的
+特征表示。在该层级引入 CAM，可以利用全图范围内
+的特征块关联聚合非局部上下文信息，并在保留空间
+结构的同时控制全局关联计算的开销。
+经过上述处理，输入解码器的四个层级特征表示为：
+
 \begin{equation}
 \begin{aligned}
-\widehat F_1&=F_1,\\
-\widehat F_2&=F_2'=F_2+\mathcal{R}_{\mathrm{AMSE}}(F_2),\\
-\widehat F_3&=F_3'=\mathcal{M}_{\mathrm{CAM}}(F_3)=Y,\\
-\widehat F_4&=F_4.
+\widehat F_1 &= F_1,\\
+\widehat F_2 &= F_2'
+              = F_2+\mathcal{R}_{\mathrm{AMSE}}(F_2),\\
+\widehat F_3 &= F_3'
+              = \mathcal{M}_{\mathrm{CAM}}(F_3),\\
+\widehat F_4 &= F_4,
 \end{aligned}
 \label{eq:feature_enhancement}
 \end{equation}
-其中，AMSE 的残差系数为 1，CAM 输出直接替代解码器接收的第三阶段特征。两个模块均保持对应特征的通道数与空间尺寸。该处理位于编码器输出至解码器的路径上，编码器阶段间仍按原有结构传递特征。
 
-\subsubsection{多层级解码与预测}
+其中，$\mathcal{R}_{\mathrm{AMSE}}$ 表示 AMSE 的残差
+特征变换，$\mathcal{M}_{\mathrm{CAM}}$ 表示 CAM 的
+上下文特征重建操作。两个模块均保持各自输入特征的
+空间尺寸和通道数，其输出直接传递至解码器，编码器
+各阶段之间的特征传递过程保持不变。两个模块的具体
+结构与计算过程将在第~\ref{sec:amse} 节和
+第~\ref{sec:cam} 节中详细介绍。
 
-解码器先将各阶段特征独立投影至统一通道数 $D$，再通过双线性插值对齐到 $H_1\times W_1$：
+轻量级 MLP 解码器 \cite{xie2021segformer} 对四个
+层级特征进行统一融合。首先，通过独立的 MLP 将各层
+特征映射至统一的通道维度 $D$，随后采用双线性插值
+将其空间分辨率对齐至第一阶段特征的尺寸：
+
 \begin{equation}
-Z_i=\mathcal{U}_{H_1,W_1}\!\left(\operatorname{MLP}_i(\widehat F_i)\right),
+Z_i=
+\mathcal{U}_{H_1,W_1}
+\left(\operatorname{MLP}_i(\widehat F_i)\right),
 \qquad i\in\{1,2,3,4\},
 \label{eq:feature_alignment}
 \end{equation}
-其中，$H_1=H/4$、$W_1=W/4$，$\mathcal{U}$ 表示空间尺寸对齐操作。第一阶段保持原尺寸，其余阶段分别上采样 2、4、8 倍，得到 $Z_i\in\mathbb{R}^{B\times D\times H_1\times W_1}$。
 
-将对齐后的四路特征沿通道拼接，经原有融合层 $\mathcal{F}_{\mathrm{fuse}}$ 与分类层 $\mathcal{H}_{\mathrm{cls}}$ 生成响应，再恢复至输入图像尺寸：
+其中，$H_1=H/4$，$W_1=W/4$，
+$\mathcal{U}$ 表示空间尺寸调整操作。
+对齐后的特征
+$Z_i\in\mathbb{R}^{B\times D\times H_1\times W_1}$
+沿通道维度进行拼接，并通过特征融合层整合不同层级的
+空间细节、结构信息与语义上下文。融合特征经分类层
+映射至各语义类别，随后上采样至原始图像分辨率：
+
 \begin{equation}
-L=\mathcal{U}_{H,W}\!\left[
-\mathcal{H}_{\mathrm{cls}}\!\left(
-\mathcal{F}_{\mathrm{fuse}}\!\left(\operatorname{Concat}(Z_1,Z_2,Z_3,Z_4)\right)
+L=\mathcal{U}_{H,W}\left[
+\mathcal{H}_{\mathrm{cls}}\left(
+\mathcal{F}_{\mathrm{fuse}}\left(
+\operatorname{Concat}(Z_1,Z_2,Z_3,Z_4)
+\right)
 \right)\right],
 \label{eq:segmentation_prediction}
 \end{equation}
-其中 $L\in\mathbb{R}^{B\times K\times H\times W}$，$K$ 为类别数。推理时，每个像素的预测类别为
+
+其中，$\mathcal{F}_{\mathrm{fuse}}$ 和
+$\mathcal{H}_{\mathrm{cls}}$ 分别表示特征融合层与分类层，
+$L\in\mathbb{R}^{B\times K\times H\times W}$ 表示
+包含 $K$ 个语义类别的预测分数。最终，通过选取各像素
+位置预测分数最高的类别，得到语义分割图：
+
 \begin{equation}
-\widehat M_{b,u,v}=\underset{k\in\{1,\ldots,K\}}{\arg\max}\ L_{b,k,u,v}.
+\widehat M_{b,u,v}
+=\underset{k\in\{1,\ldots,K\}}{\arg\max}
+L_{b,k,u,v}.
 \label{eq:segmentation_map}
 \end{equation}
-整体框架通过解码器联合使用原始层级特征、AMSE 局部方向特征与 CAM 重建特征，使两个模块的输出在同一像素预测任务下进行融合。
