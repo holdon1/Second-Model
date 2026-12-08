@@ -69,6 +69,7 @@ $k_h\times k_w$ and dilation $(d_h,d_w)$,
 and $\phi$ denotes the GELU activation function.
 $U_h^{(s)}$ and $U_v^{(s)}$ represent the horizontal and
 vertical feature responses at the corresponding sampling scale.
+
 All four branches receive $X$ as input and perform spatial
 feature aggregation independently within each channel.
 
@@ -107,6 +108,7 @@ for the vertical branches, preserving the spatial dimensions
 of their outputs, such that
 $U_h^{(s)},U_v^{(s)}
 \in\mathbb{R}^{B\times C\times H_2\times W_2}$.
+
 To integrate feature information across different orientations
 and scales, the four branch outputs are concatenated along
 the channel dimension:

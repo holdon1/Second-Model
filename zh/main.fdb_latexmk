@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex main"] 1796708838.72014 "main.aux" "main.bbl" "main" 1796708839.93599 0
+["bibtex main"] 1796709842.8105 "main.aux" "main.bbl" "main" 1796709844.03842 0
   "./references.bib" 1796708837.55453 13506 23a4502b3a2ac27e14d93276c6f68339 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1796708839.43728 6102 10760f39d08c35d7b90f48edacfa6ecc "xelatex"
+  "main.aux" 1796709843.58001 7057 a1ef80aeda63c84435e47c34de23de94 "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796708839.66272 "main.xdv" "main.pdf" "main" 1796708839.93697 0
-  "main.xdv" 1796708839.43789 262424 274f2e00cfccacf7b1fe5d1a921bba3b "xelatex"
+["xdvipdfmx"] 1796709843.76734 "main.xdv" "main.pdf" "main" 1796709844.03936 0
+  "main.xdv" 1796709843.58075 281344 b2ea13ab9a1977ee0705a9e207ed276a "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796708838.81131 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/zh/main.tex" "main.xdv" "main" 1796708839.93607 0
+["xelatex"] 1796709842.92104 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/zh/main.tex" "main.xdv" "main" 1796709844.03849 0
   "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/zh/main.tex" 1796648531.2649 854 7b2ad8dfdb6a26d6477dcb4136306310 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -114,9 +114,9 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1783178161 5948572 e4e33d926e0cca89a82aba18a610ebd4 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "main.aux" 1796708839.43728 6102 10760f39d08c35d7b90f48edacfa6ecc "xelatex"
-  "main.bbl" 1796708838.80941 6909 823df989df186d1b8fa368bf7b5b9226 "bibtex main"
-  "main.out" 1796708839.43774 1851 2c6a7310c18b5effdc15f37758c2c1cb "xelatex"
+  "main.aux" 1796709843.58001 7057 a1ef80aeda63c84435e47c34de23de94 "xelatex"
+  "main.bbl" 1796709842.91885 6909 823df989df186d1b8fa368bf7b5b9226 "bibtex main"
+  "main.out" 1796709843.58059 1851 2c6a7310c18b5effdc15f37758c2c1cb "xelatex"
   "main.tex" 1796648531.2649 854 7b2ad8dfdb6a26d6477dcb4136306310 ""
   "paper/section1_introduction.tex" 1796351702.05159 4402 9e241638d0c5589310ad5009103a3469 ""
   "paper/section2_related_work/2.1_facade_segmentation.tex" 1796355995.11233 2804 c989408302dd0cdb379beb26e2dab650 ""
@@ -125,7 +125,7 @@
   "paper/section2_related_work/main.tex" 1796351702.05373 216 2eb45c66b6e3b69d17f23cac42d10cda ""
   "paper/section3_method/3.1_overall_framework.tex" 1796648061.40984 4708 ac5c91002dee679c4fd95d8270cd5032 ""
   "paper/section3_method/3.2_amse.tex" 1796708653.92064 4962 024f96fee3521e3240dc1591f3e43b92 ""
-  "paper/section3_method/3.3_contextual_attention.tex" 1796648530.69841 5053 b2f25b356f90cbf055a22ea8e89f401e ""
+  "paper/section3_method/3.3_contextual_attention.tex" 1796709841.88532 8556 7eb01a48e33ce34e9dd3141e281cad02 ""
   "paper/section3_method/main.tex" 1796351702.05282 175 84aa48b05daecd23fa69e9d443d24fa9 ""
   "paper/section4_experiments/4.1_datasets.tex" 1796355995.11141 1782 3abe91b1633a93620a26e207515ca142 ""
   "paper/section4_experiments/4.2_settings_and_metrics.tex" 1796351702.05089 1559 e7127da228811cb4e392e71fd05d0fed ""
