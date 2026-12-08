@@ -1,24 +1,165 @@
 \section{Introduction}
-Building facade semantic segmentation assigns semantic labels to pixels in facade images, identifying windows, doors, walls, and other scene elements. It provides a foundation for urban three-dimensional modeling, architectural information extraction, and analysis of existing buildings. Beyond identifying buildings as whole regions, facade parsing delineates individual components to describe their composition and spatial arrangement. In real-world streetscapes, perspective variations, occlusions, and complex illumination complicate element recognition, motivating the use of both local detail and broader structural information.
-\cite{liu2017deepfacade},
-\cite{dai2021residential},
-\cite{wang2024improving}
 
-Deep learning has advanced facade parsing from handcrafted features and rules toward learnable dense prediction. Hierarchical Transformer frameworks such as SegFormer encode features at different resolutions and aggregate information across stages, providing a basis for representing regional semantics and spatial detail.
-\cite{xie2021segformer} Facade-specific studies further incorporate symmetry constraints, row-column context, and geometric line refinement. DeepFacade introduces symmetry regularization during training, EACNet exploits element arrangements through parallel row and column attention, and RTFP combines Transformer segmentation with line-based prediction refinement.
-\cite{liu2017deepfacade},
-\cite{tao2022element},
-\cite{wang2024improving} More recently, OccFaçade and occlusion-aware feature learning studies have explored directional repetitive textures and long- and short-range context for representing facades in complex scenes.
-\cite{zhang2024occfacade},
-\cite{zhong2025distinctive}
+With the advancement of urban digitalization, high-fidelity
+three-dimensional building models play an important role in
+urban planning, digital twins, building information management,
+and energy analysis.
+Building facades constitute an essential source of exterior
+architectural information, providing geometric structures and
+element distributions for detailed building modeling.
+Facade semantic segmentation aims to assign semantic labels
+to individual pixels corresponding to walls, windows, doors,
+roofs, and other architectural elements, providing spatial
+information for architectural reconstruction and semantic
+information extraction
+\cite{wang2024improving,zhu2026glnet}.
+With the increasing diversity of urban architecture,
+accurately extracting facade elements of different scales
+and their spatial structures from complex images has become
+an important research problem in facade parsing.
 
-Building on these studies, this work investigates two related questions: how to represent local directional variations across component interfaces, and how to establish context associations supported by surrounding information. The former concerns the delineation of windows and doors from adjacent walls, while the latter concerns information exchange among repeated elements. Boundary-aware methods show how dedicated branches or differential operators can process local structural information. Neighborhood consensus research offers a complementary perspective by evaluating positional associations using surrounding correspondences.
-\cite{xu2023pidnet},
-\cite{tan2022semantic},
-\cite{rocco2018neighbourhood} Facade feature processing therefore involves both organizing local variations and determining what neighborhood evidence supports candidate associations.
+The development of deep learning has advanced facade parsing
+from handcrafted feature extraction toward data-driven
+semantic prediction.
+Convolutional neural networks, represented by fully
+convolutional networks (FCNs), enable end-to-end pixel-level
+classification by learning spatial features from images
+\cite{long2015fully}.
+More recently, vision Transformers have provided new
+approaches to facade segmentation by establishing feature
+dependencies between spatial positions through attention
+mechanisms and extracting hierarchical representations at
+multiple spatial scales
+\cite{xie2021segformer,wang2024improving}.
+Architectural elements in real-world urban facade images
+exhibit diverse geometric shapes, complex spatial
+distributions, and varying appearances.
+Illumination changes, shadows, reflections, and occlusions
+further complicate the recognition of these elements.
+Accurate facade segmentation requires both the representation
+of local geometric structures within individual elements and
+the exploitation of contextual information across spatially
+separated regions.
+Incorporating architectural characteristics into feature
+modeling at different encoding levels therefore remains an
+important research direction.
 
-These questions require distinguishing the roles of different information sources. Directional differences respond to spatial variations, but such responses may also arise from textures, reflections, or shadows and cannot be directly interpreted as component boundaries. Representing interface variations thus requires consideration of neighboring responses along structural extension directions. For contextual associations, row-column constraints restrict the candidate domain, yet each direction may contain windows, walls, and occluding objects. Central feature similarity describes the relationship between two representations without explicitly comparing their surroundings at corresponding relative positions. This motivates separate investigation of local directional responses and neighborhood-supported associations within hierarchical facade features.
+Accurate representation of local geometric structures is
+fundamental to fine-grained facade segmentation.
+Previous studies have identified difficulties in predicting
+fine-grained element shapes using conventional semantic
+segmentation networks \cite{liu2020deepfacade}.
+The loss of local spatial information when processing
+high-resolution images also complicates the extraction of
+densely distributed facade elements \cite{zhu2026glnet}.
+Architectural elements such as window frames, door frames,
+columns, and floor divisions exhibit distinct horizontal
+and vertical extensions.
+Variations in their dimensions and geometric shapes distribute
+structural information across neighborhoods of different
+spatial extents.
+Existing studies have explored the role of directional spatial
+information in facade parsing through multi-scale row--column
+convolutions and architectural structure priors
+\cite{zhang2024occfacade,zhong2026facade}.
+For intermediate encoder features that retain substantial
+spatial details, aggregating local features according to the
+orientation and spatial extent of architectural elements
+provides a means of enriching their geometric representations.
+This motivates the investigation of directional multi-scale
+spatial modeling, where feature aggregation over different
+axial extents complements the local geometric information
+in encoder representations.
 
-Using SegFormer with a MiT-B2 backbone, this work introduces a Directional Difference and Tangential Aggregation (DDTA) module and a Neighborhood Layout Consensus Context (NLCC) module. DDTA processes the second-stage output through antisymmetric directional differences followed by orthogonal strip aggregation, organizing responses associated with approximately vertical and horizontal structures. NLCC processes the third-stage output by comparing neighboring features at identical relative offsets around query and candidate positions. It combines center-excluded neighborhood support with central similarity to determine row-column contextual weights. Both modules update features through residual connections while preserving the spatial dimensions and channel counts of their respective stages.
+The exploitation of non-local semantic context constitutes
+another important aspect of facade segmentation.
+Unlike the less structured object distributions commonly
+encountered in natural scenes, architectural elements such
+as windows and doors often exhibit regular and repetitive
+spatial arrangements.
+Elements of the same category at spatially separated
+locations frequently share similar appearances and structural
+characteristics, providing valuable contextual cues for
+semantic recognition \cite{tao2022element}.
+When local regions are affected by occlusions or appearance
+variations, information from other related regions can
+complement their semantic representations.
+Previous research has identified insufficient differentiation
+between long-range global structural information and
+short-range local details in existing approaches to
+occluded facade parsing \cite{zhong2025distinctive}.
+As hierarchical encoding progresses, feature maps become
+spatially coarser and increasingly abstract in their
+semantic representation.
+Establishing content-based associations between spatially
+separated regions at intermediate and lower spatial
+resolutions provides a means of exploiting the repetitive
+arrangements and content similarities of facade elements
+for non-local contextual modeling.
+The reduced spatial resolution also provides a
+computationally more tractable basis for global regional
+matching.
 
-The contributions are threefold. First, a SegFormer-based facade feature processing framework incorporates local directional structure processing and neighborhood-supported contextual associations at the second and third stages, respectively. Second, DDTA combines antisymmetric directional differences with orthogonal strip aggregation to organize cross-interface variations and neighboring responses along fixed axes. Third, NLCC supplements central associations with matching information from corresponding center-excluded neighborhoods and separately aggregates horizontal and vertical context. The framework retains the segmentation training objective without requiring separate boundary prediction objectives or layout annotations.
+To address these challenges, we propose a facade semantic
+segmentation network that integrates local geometric
+structural modeling with non-local semantic contextual
+modeling.
+Considering the spatial resolutions and semantic properties
+of different encoding levels, the network incorporates an
+Axial Multi-scale Structural Enhancement (AMSE) module
+and a Contextual Attention Module (CAM).
+AMSE operates on the second-stage encoder features and
+aggregates local structural information over different
+orientations and spatial extents through parallel
+anisotropic depthwise convolutions with varying axial
+dilation rates.
+CAM operates on the third-stage encoder features, adapting
+the contextual attention mechanism originally introduced
+for image inpainting \cite{yu2018generative} to facade
+semantic feature modeling.
+It aggregates relevant information from spatially separated
+regions through global patch matching, affinity propagation,
+and weighted reconstruction.
+The two modules enrich local structural representations
+and non-local semantic context at different encoding
+levels, respectively.
+Their outputs are integrated with features from the
+remaining encoding stages through a lightweight MLP
+decoder to produce pixel-wise semantic predictions of
+building facades.
+
+The main contributions of this work are summarized as follows:
+
+\begin{itemize}
+
+    \item We propose a hierarchical feature modeling framework
+    for facade semantic segmentation that integrates the
+    geometric characteristics of architectural elements
+    with the spatial resolutions and semantic properties
+    of different encoding levels.
+    Local geometric structural enhancement and non-local
+    semantic contextual aggregation are performed at
+    different feature levels to jointly exploit these
+    complementary sources of information.
+
+    \item We design an Axial Multi-scale Structural
+    Enhancement (AMSE) module that employs horizontal
+    and vertical anisotropic depthwise convolutions
+    with non-unit orthogonal coverage and different
+    dilation rates along their major axes.
+    By integrating local feature responses across
+    orientations and spatial extents, AMSE enriches
+    the geometric representations of facade elements
+    with varying dimensions and shapes.
+
+    \item We adapt the patch-based contextual attention
+    mechanism to facade semantic segmentation by
+    establishing global content-based associations
+    within intermediate-to-high-level semantic features
+    at a reduced spatial resolution.
+    Through affinity propagation and weighted patch
+    reconstruction, relevant information from spatially
+    separated regions is aggregated to enrich the
+    non-local semantic context of encoder features.
+
+\end{itemize}

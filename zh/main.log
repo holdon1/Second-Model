@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.4)  8 DEC 2026 15:26
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.7.4)  8 DEC 2026 15:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -673,16 +673,16 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 19.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (./paper/section1_introduction.tex [1
 
-]) (./paper/section2_related_work/main.tex (./paper/section2_related_work/2.1_facade_segmentation.tex [2] [3]) (./paper/section2_related_work/2.2_Multi-scale_and_Directional_Feature_Modeling.tex [4]) (./paper/section2_related_work/2.3_Non-local_Contextual_Modeling.tex [5])) (./paper/section3_method/main.tex (./paper/section3_method/3.1_overall_framework.tex
+] [2]) (./paper/section2_related_work/main.tex (./paper/section2_related_work/2.1_facade_segmentation.tex [3]) (./paper/section2_related_work/2.2_Multi-scale_and_Directional_Feature_Modeling.tex [4]) (./paper/section2_related_work/2.3_Non-local_Contextual_Modeling.tex [5])) (./paper/section3_method/main.tex [6] (./paper/section3_method/3.1_overall_framework.tex
 
-LaTeX Warning: Reference `fig:overall_architecture' on page 6 undefined on input line 9.
+LaTeX Warning: Reference `fig:overall_architecture' on page 7 undefined on input line 9.
 
-[6] [7]) (./paper/section3_method/3.2_amse.tex [8] [9]) (./paper/section3_method/3.3_contextual_attention.tex [10] [11] [12])) (./paper/section4_experiments/main.tex (./paper/section4_experiments/4.1_datasets.tex [13]) (./paper/section4_experiments/4.2_settings_and_metrics.tex [14]) (./paper/section4_experiments/4.3_quantitative_comparison.tex (./tables/table_cfp_results.tex) (./tables/table_ruemonge_results.tex) (./tables/table_cmp_results.tex)) (./paper/section4_experiments/4.4_qualitative_comparison.tex) (./paper/section4_experiments/4.5_ablation_study.tex (./tables/table_module_ablation.tex [15])) (./paper/section4_experiments/4.6_complexity_and_efficiency.tex)) (./paper/section5_conclusion/main.tex) (./main.bbl [16] [17] [18] [19]
-Underfull \hbox (badness 6944) in paragraph at lines 88--89
+[7] [8]) (./paper/section3_method/3.2_amse.tex [9] [10]) (./paper/section3_method/3.3_contextual_attention.tex [11] [12] [13])) (./paper/section4_experiments/main.tex (./paper/section4_experiments/4.1_datasets.tex [14]) (./paper/section4_experiments/4.2_settings_and_metrics.tex [15]) (./paper/section4_experiments/4.3_quantitative_comparison.tex (./tables/table_cfp_results.tex) (./tables/table_ruemonge_results.tex) (./tables/table_cmp_results.tex)) (./paper/section4_experiments/4.4_qualitative_comparison.tex) (./paper/section4_experiments/4.5_ablation_study.tex (./tables/table_module_ablation.tex [16])) (./paper/section4_experiments/4.6_complexity_and_efficiency.tex)) (./paper/section5_conclusion/main.tex) (./main.bbl [17] [18] [19]
+Underfull \hbox (badness 6944) in paragraph at lines 76--77
 []\TU/lmr/m/n/12 H. Riemenschneider, A. Bódis-Szomorú, J. Weissenberg, and
  []
 
-) [20] (./main.aux)
+[20]) [21] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/07/14>
@@ -695,12 +695,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 0E6CD99F02F72860A0C5DF7A0A91C1F6;1827.
  ) 
 Here is how much of TeX's memory you used:
- 16639 strings out of 468168
- 359790 string characters out of 5432816
- 789841 words of memory out of 5000000
- 45062 multiletter control sequences out of 15000+600000
+ 16626 strings out of 468168
+ 358921 string characters out of 5432816
+ 790726 words of memory out of 5000000
+ 45049 multiletter control sequences out of 15000+600000
  637836 words of font info for 103 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 93i,9n,112p,503b,467s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 93i,9n,112p,487b,469s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (20 pages, 286524 bytes).
+Output written on main.xdv (21 pages, 291648 bytes).

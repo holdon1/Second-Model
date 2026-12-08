@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex main"] 1796714446.44322 "main.aux" "main.bbl" "main" 1796714447.40993 0
-  "./references.bib" 1796713809.50534 15919 42317d715694b157b6d8f26a2a98dcc6 ""
+["bibtex main"] 1796716064.59992 "main.aux" "main.bbl" "main" 1796716065.46919 0
+  "./references.bib" 1796714635.35824 17895 c632bd158f546b2022a957608d6238c6 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1796714446.94326 7370 29ee5f19ac94fa22d7b528bfde538148 "xelatex"
+  "main.aux" 1796716064.98767 7375 b7119b7751076dea7b102e8397ac5b22 "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796714447.15116 "main.xdv" "main.pdf" "main" 1796714447.41067 0
-  "main.xdv" 1796714446.94409 447556 629bf86bb0869cf731591568befce4d2 "xelatex"
+["xdvipdfmx"] 1796716065.19543 "main.xdv" "main.pdf" "main" 1796716065.47013 0
+  "main.xdv" 1796716064.98832 478520 0ef0ba6364598fdb02763f44a556ac88 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796714446.56755 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" "main.xdv" "main" 1796714447.41 0
-  "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" 1796650930.39734 818 d357b3f44bbb095135fcf14d60b05423 ""
+["xelatex"] 1796716064.67366 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" "main.xdv" "main" 1796716065.46926 0
+  "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" 1796714456.60938 818 d357b3f44bbb095135fcf14d60b05423 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -91,14 +91,14 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1783178161 5948572 e4e33d926e0cca89a82aba18a610ebd4 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "main.aux" 1796714446.94326 7370 29ee5f19ac94fa22d7b528bfde538148 "xelatex"
-  "main.bbl" 1796714446.56508 6287 b6e9f3aeea43c458065bee7ff9576ff3 "bibtex main"
-  "main.out" 1796714446.9439 3282 2090db738b5af3a7153513546f64e548 "xelatex"
-  "main.tex" 1796650930.39734 818 d357b3f44bbb095135fcf14d60b05423 ""
-  "paper/section1_introduction.tex" 1796351702.06184 5023 be867153566c80062934953907139eff ""
-  "paper/section2_related_work/2.1_facade_segmentation.tex" 1796712884.84182 4194 fa10bbfb9e34a51407c89c10248ea5d2 ""
-  "paper/section2_related_work/2.2_Multi-scale_and_Directional_Feature_Modeling.tex" 1796713453.14465 3453 0883aee4998abb81c70b72f791a9d18c ""
-  "paper/section2_related_work/2.3_Non-local_Contextual_Modeling.tex" 1796714409.61458 3941 51247ccfd020d683c23ed1665fcdab46 ""
+  "main.aux" 1796716064.98767 7375 b7119b7751076dea7b102e8397ac5b22 "xelatex"
+  "main.bbl" 1796716064.67201 6561 4e61e84f1b8f76f1da1fd15171268d29 "bibtex main"
+  "main.out" 1796716064.98817 3282 2090db738b5af3a7153513546f64e548 "xelatex"
+  "main.tex" 1796714456.60938 818 d357b3f44bbb095135fcf14d60b05423 ""
+  "paper/section1_introduction.tex" 1796716062.68205 7695 cc786f22eddc9900cddd93c77c8251be ""
+  "paper/section2_related_work/2.1_facade_segmentation.tex" 1796715152.83157 4194 fa10bbfb9e34a51407c89c10248ea5d2 ""
+  "paper/section2_related_work/2.2_Multi-scale_and_Directional_Feature_Modeling.tex" 1796715125.7571 3691 58c96ba2c2d40c2495f0f7856efce1a4 ""
+  "paper/section2_related_work/2.3_Non-local_Contextual_Modeling.tex" 1796715206.21319 3941 51247ccfd020d683c23ed1665fcdab46 ""
   "paper/section2_related_work/main.tex" 1796714445.17694 242 be40c349238afae2358c8438172b4eaa ""
   "paper/section3_method/3.1_overall_framework.tex" 1796709025.2987 5323 83ca4ebd75a27dddd6cfbf57f51a50eb ""
   "paper/section3_method/3.2_amse.tex" 1796709329.96396 5734 34dd4d23cdf726f4600d9c9397276884 ""

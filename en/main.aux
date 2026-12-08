@@ -1,41 +1,39 @@
 \relax 
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand*\HyPL@Entry[1]{}
-\citation{liu2017deepfacade}
-\citation{dai2021residential}
-\citation{wang2024improving}
-\citation{xie2021segformer}
-\citation{liu2017deepfacade}
-\citation{tao2022element}
-\citation{wang2024improving}
-\citation{zhang2024occfacade}
-\citation{zhong2025distinctive}
+\citation{wang2024improving,zhu2026glnet}
+\citation{long2015fully}
+\citation{xie2021segformer,wang2024improving}
 \HyPL@Entry{0<</S/D>>}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\citation{xu2023pidnet}
-\citation{tan2022semantic}
-\citation{rocco2018neighbourhood}
+\citation{liu2020deepfacade}
+\citation{zhu2026glnet}
+\citation{zhang2024occfacade,zhong2026facade}
+\citation{tao2022element}
+\citation{zhong2025distinctive}
+\citation{yu2018generative}
 \citation{long2015fully}
 \citation{liu2020deepfacade}
 \citation{dai2021residential}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Deep Learning-Based Facade Parsing}{3}{subsection.2.1}\protected@file@percent }
 \citation{ma2021pyramid}
 \citation{tao2022element}
 \citation{strudel2021segmenter}
 \citation{xie2021segformer}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Deep Learning-Based Facade Parsing}{5}{subsection.2.1}\protected@file@percent }
 \citation{zhong2025distinctive}
 \citation{zhong2026facade}
 \citation{zhao2017pspnet}
 \citation{chen2017rethinking}
 \citation{ma2021pyramid}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Multi-scale and Directional Feature Modeling}{5}{subsection.2.2}\protected@file@percent }
+\citation{zhang2024occfacade}
 \citation{ding2019acnet}
 \citation{hou2020strip}
 \citation{guo2022segnext}
 \citation{wang2025hypersegmenter}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Multi-scale and Directional Feature Modeling}{7}{subsection.2.2}\protected@file@percent }
 \citation{zhong2026facade}
 \citation{zhu2026glnet}
 \citation{wang2018nonlocal}
@@ -43,52 +41,53 @@
 \citation{huang2019ccnet}
 \citation{yuan2020object}
 \citation{fu2025segman}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Non-local Contextual Modeling}{8}{subsection.2.3}\protected@file@percent }
 \citation{yu2018generative}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Non-local Contextual Modeling}{7}{subsection.2.3}\protected@file@percent }
 \citation{tao2022element}
 \citation{zhong2025distinctive}
 \citation{xie2021segformer}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{9}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overall Framework}{9}{subsection.3.1}\protected@file@percent }
-\newlabel{sec:overall_architecture}{{3.1}{9}{Overall Framework}{subsection.3.1}{}}
-\newlabel{eq:hierarchical_features}{{1}{9}{Overall Framework}{equation.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{10}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overall Framework}{10}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:overall_architecture}{{3.1}{10}{Overall Framework}{subsection.3.1}{}}
+\newlabel{eq:hierarchical_features}{{1}{11}{Overall Framework}{equation.1}{}}
+\newlabel{eq:feature_enhancement}{{2}{11}{Overall Framework}{equation.2}{}}
 \citation{xie2021segformer}
-\newlabel{eq:feature_enhancement}{{2}{10}{Overall Framework}{equation.2}{}}
-\newlabel{eq:feature_alignment}{{3}{10}{Overall Framework}{equation.3}{}}
 \citation{liu2020deepfacade}
 \citation{zhu2026glnet}
 \citation{zhong2026facade}
-\newlabel{eq:segmentation_prediction}{{4}{11}{Overall Framework}{equation.4}{}}
-\newlabel{eq:segmentation_map}{{5}{11}{Overall Framework}{equation.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Axial Multi-scale Structural Enhancement Module}{11}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:amse}{{3.2}{11}{Axial Multi-scale Structural Enhancement Module}{subsection.3.2}{}}
-\newlabel{eq:amse_input}{{6}{12}{Axial Multi-scale Structural Enhancement Module}{equation.6}{}}
-\newlabel{eq:amse_horizontal}{{7}{12}{Axial Multi-scale Structural Enhancement Module}{equation.7}{}}
-\newlabel{eq:amse_vertical}{{8}{12}{Axial Multi-scale Structural Enhancement Module}{equation.8}{}}
-\newlabel{eq:amse_span}{{9}{13}{Axial Multi-scale Structural Enhancement Module}{equation.9}{}}
-\newlabel{eq:amse_concat}{{10}{13}{Axial Multi-scale Structural Enhancement Module}{equation.10}{}}
-\newlabel{eq:amse_output}{{11}{13}{Axial Multi-scale Structural Enhancement Module}{equation.11}{}}
+\newlabel{eq:feature_alignment}{{3}{12}{Overall Framework}{equation.3}{}}
+\newlabel{eq:segmentation_prediction}{{4}{12}{Overall Framework}{equation.4}{}}
+\newlabel{eq:segmentation_map}{{5}{12}{Overall Framework}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Axial Multi-scale Structural Enhancement Module}{13}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:amse}{{3.2}{13}{Axial Multi-scale Structural Enhancement Module}{subsection.3.2}{}}
+\newlabel{eq:amse_input}{{6}{13}{Axial Multi-scale Structural Enhancement Module}{equation.6}{}}
+\newlabel{eq:amse_horizontal}{{7}{14}{Axial Multi-scale Structural Enhancement Module}{equation.7}{}}
+\newlabel{eq:amse_vertical}{{8}{14}{Axial Multi-scale Structural Enhancement Module}{equation.8}{}}
+\newlabel{eq:amse_span}{{9}{14}{Axial Multi-scale Structural Enhancement Module}{equation.9}{}}
 \citation{zhong2025distinctive}
 \citation{tao2022element}
 \citation{yu2018generative}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Contextual Attention Module}{14}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:cam}{{3.3}{14}{Contextual Attention Module}{subsection.3.3}{}}
-\newlabel{eq:cam_input}{{12}{14}{Contextual Attention Module}{equation.12}{}}
-\newlabel{eq:cam_downsample}{{13}{15}{Contextual Attention Module}{equation.13}{}}
-\newlabel{eq:cam_matching_patch}{{14}{15}{Contextual Attention Module}{equation.14}{}}
-\newlabel{eq:cam_reconstruction_patch}{{15}{15}{Contextual Attention Module}{equation.15}{}}
-\newlabel{eq:cam_similarity}{{16}{16}{Contextual Attention Module}{equation.16}{}}
-\newlabel{eq:cam_diagonal_aggregation}{{17}{16}{Contextual Attention Module}{equation.17}{}}
-\newlabel{eq:cam_affinity_fusion}{{18}{17}{Contextual Attention Module}{equation.18}{}}
-\newlabel{eq:cam_attention}{{19}{17}{Contextual Attention Module}{equation.19}{}}
+\newlabel{eq:amse_concat}{{10}{15}{Axial Multi-scale Structural Enhancement Module}{equation.10}{}}
+\newlabel{eq:amse_output}{{11}{15}{Axial Multi-scale Structural Enhancement Module}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Contextual Attention Module}{15}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:cam}{{3.3}{15}{Contextual Attention Module}{subsection.3.3}{}}
+\newlabel{eq:cam_input}{{12}{16}{Contextual Attention Module}{equation.12}{}}
+\newlabel{eq:cam_downsample}{{13}{16}{Contextual Attention Module}{equation.13}{}}
+\newlabel{eq:cam_matching_patch}{{14}{17}{Contextual Attention Module}{equation.14}{}}
+\newlabel{eq:cam_reconstruction_patch}{{15}{17}{Contextual Attention Module}{equation.15}{}}
+\newlabel{eq:cam_similarity}{{16}{17}{Contextual Attention Module}{equation.16}{}}
+\newlabel{eq:cam_diagonal_aggregation}{{17}{18}{Contextual Attention Module}{equation.17}{}}
+\newlabel{eq:cam_affinity_fusion}{{18}{18}{Contextual Attention Module}{equation.18}{}}
+\newlabel{eq:cam_attention}{{19}{19}{Contextual Attention Module}{equation.19}{}}
+\newlabel{eq:cam_reconstruction}{{20}{19}{Contextual Attention Module}{equation.20}{}}
 \citation{riemenschneider2014learning}
-\newlabel{eq:cam_reconstruction}{{20}{18}{Contextual Attention Module}{equation.20}{}}
-\newlabel{eq:cam_output}{{21}{18}{Contextual Attention Module}{equation.21}{}}
 \citation{wang2024improving}
+\newlabel{eq:cam_output}{{21}{20}{Contextual Attention Module}{equation.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{20}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets}{20}{subsection.4.1}\protected@file@percent }
 \citation{xu2025highresolution}
 \citation{xu2025hznudataset}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{19}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets}{19}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Settings and Evaluation Metrics}{21}{subsection.4.2}\protected@file@percent }
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
 \citation{liu2017deepfacade}
@@ -110,39 +109,39 @@
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Settings and Evaluation Metrics}{20}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quantitative Comparison with Existing Methods}{22}{subsection.4.3}\protected@file@percent }
 \bibstyle{ieeetr}
 \bibdata{references}
-\bibcite{liu2017deepfacade}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quantitative Comparison with Existing Methods}{21}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Qualitative Comparison of Segmentation Results}{21}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Module Ablation Study}{21}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Model Complexity and Inference Efficiency}{21}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{21}{section.5}\protected@file@percent }
-\bibcite{dai2021residential}{2}
-\bibcite{wang2024improving}{3}
+\bibcite{wang2024improving}{1}
+\bibcite{zhu2026glnet}{2}
+\bibcite{long2015fully}{3}
 \bibcite{xie2021segformer}{4}
-\bibcite{tao2022element}{5}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Qualitative Comparison of Segmentation Results}{23}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Module Ablation Study}{23}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Model Complexity and Inference Efficiency}{23}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{23}{section.5}\protected@file@percent }
+\bibcite{liu2020deepfacade}{5}
 \bibcite{zhang2024occfacade}{6}
-\bibcite{zhong2025distinctive}{7}
-\bibcite{xu2023pidnet}{8}
-\bibcite{tan2022semantic}{9}
-\bibcite{rocco2018neighbourhood}{10}
-\bibcite{long2015fully}{11}
-\bibcite{liu2020deepfacade}{12}
-\bibcite{ma2021pyramid}{13}
-\bibcite{strudel2021segmenter}{14}
-\bibcite{zhu2026glnet}{15}
-\bibcite{zhong2026facade}{16}
-\bibcite{zhao2017pspnet}{17}
-\bibcite{chen2017rethinking}{18}
-\bibcite{ding2019acnet}{19}
-\bibcite{hou2020strip}{20}
-\bibcite{guo2022segnext}{21}
-\bibcite{wang2025hypersegmenter}{22}
-\bibcite{fu2025segman}{23}
-\bibcite{yu2018generative}{24}
+\bibcite{zhong2026facade}{7}
+\bibcite{tao2022element}{8}
+\bibcite{zhong2025distinctive}{9}
+\bibcite{yu2018generative}{10}
+\bibcite{dai2021residential}{11}
+\bibcite{ma2021pyramid}{12}
+\bibcite{strudel2021segmenter}{13}
+\bibcite{zhao2017pspnet}{14}
+\bibcite{chen2017rethinking}{15}
+\bibcite{ding2019acnet}{16}
+\bibcite{hou2020strip}{17}
+\bibcite{guo2022segnext}{18}
+\bibcite{wang2025hypersegmenter}{19}
+\bibcite{wang2018nonlocal}{20}
+\bibcite{fu2019dual}{21}
+\bibcite{huang2019ccnet}{22}
+\bibcite{yuan2020object}{23}
+\bibcite{fu2025segman}{24}
 \bibcite{riemenschneider2014learning}{25}
 \bibcite{xu2025highresolution}{26}
 \bibcite{xu2025hznudataset}{27}
-\gdef \@abspage@last{25}
+\bibcite{liu2017deepfacade}{28}
+\gdef \@abspage@last{27}
