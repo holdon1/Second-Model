@@ -67,6 +67,9 @@ S.~Cho, S.~Hong, and S.~Kim, ``{CATs++}: Boosting cost aggregation with convolut
 \bibitem{jiang2025semmatcher}
 Q.~Jiang, X.~Lu, D.~Liang, and S.~Du, ``{SemMatcher}: Semantic-aware feature matching with neighborhood consensus,'' {\em Journal of Visual Communication and Image Representation}, vol.~113, p.~104611, 2025.
 
+\bibitem{zhu2026glnet}
+X.~Zhu, F.~Wu, J.~Cheng, W.~Qin, H.~Ma, and S.~Xu, ``Accurate facade parsing based on new facade dataset,'' {\em Advanced Engineering Informatics}, vol.~72, p.~104438, 2026.
+
 \bibitem{yu2018generative}
 J.~Yu, Z.~Lin, J.~Yang, X.~Shen, X.~Lu, and T.~S. Huang, ``Generative image inpainting with contextual attention,'' in {\em Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition}, pp.~5505--5514, 2018.
 
@@ -84,8 +87,5 @@ H.~Zhao, J.~Shi, X.~Qi, X.~Wang, and J.~Jia, ``Pyramid scene parsing network,'' 
 
 \bibitem{strudel2021segmenter}
 R.~Strudel, R.~Garcia, I.~Laptev, and C.~Schmid, ``{Segmenter}: Transformer for semantic segmentation,'' in {\em Proceedings of the IEEE/CVF International Conference on Computer Vision}, pp.~7262--7272, 2021.
-
-\bibitem{zhu2026glnet}
-X.~Zhu, F.~Wu, J.~Cheng, W.~Qin, H.~Ma, and S.~Xu, ``Accurate facade parsing based on new facade dataset,'' {\em Advanced Engineering Informatics}, vol.~72, p.~104438, 2026.
 
 \end{thebibliography}
