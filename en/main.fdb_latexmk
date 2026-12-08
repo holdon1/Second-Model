@@ -1,18 +1,18 @@
 # Fdb version 4
-["bibtex main"] 1796709855.52386 "main.aux" "main.bbl" "main" 1796709856.42362 0
-  "./references.bib" 1796708849.2189 13505 da45bb896dae675b5a5a2666dc893a29 ""
+["bibtex main"] 1796714446.44322 "main.aux" "main.bbl" "main" 1796714447.40993 0
+  "./references.bib" 1796713809.50534 15919 42317d715694b157b6d8f26a2a98dcc6 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/ieeetr.bst" 1292289607 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1796709855.94795 7377 e4cec578b42ad9311e7e8f5ff76af685 "xelatex"
+  "main.aux" 1796714446.94326 7370 29ee5f19ac94fa22d7b528bfde538148 "xelatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796709856.15243 "main.xdv" "main.pdf" "main" 1796709856.42452 0
-  "main.xdv" 1796709855.94871 458020 e4a7c10f8b9c37dec13cc5b9837736fa "xelatex"
+["xdvipdfmx"] 1796714447.15116 "main.xdv" "main.pdf" "main" 1796714447.41067 0
+  "main.xdv" 1796714446.94409 447556 629bf86bb0869cf731591568befce4d2 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1796709855.61169 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" "main.xdv" "main" 1796709856.42369 0
+["xelatex"] 1796714446.56755 "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" "main.xdv" "main" 1796714447.41 0
   "/Users/baylee/Y/论文/第二篇论文/版本迭代/v12.3/en/main.tex" 1796650930.39734 818 d357b3f44bbb095135fcf14d60b05423 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -91,18 +91,18 @@
   "/usr/local/texlive/2026/texmf-dist/web2c/texmf.cnf" 1770478701 43630 e9fa012910491fe5ae08a72c3c2997a7 ""
   "/usr/local/texlive/2026/texmf-var/web2c/xetex/xelatex.fmt" 1783178161 5948572 e4e33d926e0cca89a82aba18a610ebd4 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "main.aux" 1796709855.94795 7377 e4cec578b42ad9311e7e8f5ff76af685 "xelatex"
-  "main.bbl" 1796709855.60978 6909 823df989df186d1b8fa368bf7b5b9226 "bibtex main"
-  "main.out" 1796709855.94854 3542 52ffd120a428f77fe910d481213a34bf "xelatex"
+  "main.aux" 1796714446.94326 7370 29ee5f19ac94fa22d7b528bfde538148 "xelatex"
+  "main.bbl" 1796714446.56508 6287 b6e9f3aeea43c458065bee7ff9576ff3 "bibtex main"
+  "main.out" 1796714446.9439 3282 2090db738b5af3a7153513546f64e548 "xelatex"
   "main.tex" 1796650930.39734 818 d357b3f44bbb095135fcf14d60b05423 ""
   "paper/section1_introduction.tex" 1796351702.06184 5023 be867153566c80062934953907139eff ""
-  "paper/section2_related_work/2.1_facade_segmentation.tex" 1796355995.11627 3584 64bd63da9a6c6614383f5ebf4bed143b ""
-  "paper/section2_related_work/2.2_multiscale_features.tex" 1796351702.06385 3402 4101c062390051c816156bb5038059eb ""
-  "paper/section2_related_work/2.3_boundary_and_context.tex" 1796355995.11648 5003 4e0a1898b0ea1ab67ff7010eee67089f ""
-  "paper/section2_related_work/main.tex" 1796351702.06405 216 b3a628f55330fad540ca61839059be35 ""
+  "paper/section2_related_work/2.1_facade_segmentation.tex" 1796712884.84182 4194 fa10bbfb9e34a51407c89c10248ea5d2 ""
+  "paper/section2_related_work/2.2_Multi-scale_and_Directional_Feature_Modeling.tex" 1796713453.14465 3453 0883aee4998abb81c70b72f791a9d18c ""
+  "paper/section2_related_work/2.3_Non-local_Contextual_Modeling.tex" 1796714409.61458 3941 51247ccfd020d683c23ed1665fcdab46 ""
+  "paper/section2_related_work/main.tex" 1796714445.17694 242 be40c349238afae2358c8438172b4eaa ""
   "paper/section3_method/3.1_overall_framework.tex" 1796709025.2987 5323 83ca4ebd75a27dddd6cfbf57f51a50eb ""
   "paper/section3_method/3.2_amse.tex" 1796709329.96396 5734 34dd4d23cdf726f4600d9c9397276884 ""
-  "paper/section3_method/3.3_contextual_attention.tex" 1796709854.90351 9810 1b522e7fd9e8250d4109f01fa666cb0f ""
+  "paper/section3_method/3.3_contextual_attention.tex" 1796712649.92175 9811 f2016634b6d9c0c9fa1216495fd62588 ""
   "paper/section3_method/main.tex" 1796623963.4183 175 7c0d58b553562f89be91f158603f13ab ""
   "paper/section4_experiments/4.1_datasets.tex" 1796355995.11488 2107 4a73e9b19c5970b05ff5f61cffdacba9 ""
   "paper/section4_experiments/4.2_settings_and_metrics.tex" 1796351702.06117 1832 f4f51e1f41abeb5c9cc1596309f583a6 ""

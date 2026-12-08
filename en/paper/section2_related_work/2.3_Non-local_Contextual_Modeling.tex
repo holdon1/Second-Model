@@ -1,0 +1,90 @@
+
+\subsection{Non-local Contextual Modeling}
+
+Non-local contextual modeling establishes feature
+associations between spatially separated regions,
+providing contextual information beyond local
+neighborhoods for semantic segmentation.
+Wang et al.~\cite{wang2018nonlocal} introduced
+non-local neural networks to capture long-range
+feature dependencies by aggregating global information
+according to pairwise feature associations.
+Fu et al.~\cite{fu2019dual} proposed the Dual Attention
+Network (DANet), which models feature dependencies
+along spatial and channel dimensions.
+Its position attention module enhances pixel-level
+contextual representations by aggregating relevant
+features across the entire feature map.
+To reduce the computational cost of global feature
+association, Huang et al.~\cite{huang2019ccnet}
+introduced CCNet, which captures full-image context
+through recurrent aggregation of features along
+horizontal and vertical directions.
+Yuan et al.~\cite{yuan2020object} proposed
+object-contextual representations (OCR), incorporating
+object-level contextual information into pixel
+representations by establishing relationships between
+pixels and semantic object regions.
+More recently, Fu et al.~\cite{fu2025segman}
+developed SegMAN, combining local attention with
+state space models to achieve efficient global
+contextual modeling while preserving local details.
+These studies have extended contextual modeling
+in semantic segmentation through advances in
+spatial feature association, object-level semantic
+representation, and aggregation efficiency.
+
+Local feature patches incorporate spatial information
+from both central positions and their surrounding
+neighborhoods, providing richer descriptions for
+content-based associations between regions.
+Yu et al.~\cite{yu2018generative} introduced
+contextual attention for image inpainting, which
+retrieves relevant information from spatially
+separated regions by matching query patches with
+candidate patches and reconstructing features
+according to their matching weights.
+The method further propagates matching responses
+along horizontal and vertical directions to exploit
+the spatial continuity of neighboring patch matches.
+Global patch associations are computed at a reduced
+spatial resolution, while weighted reconstruction
+is performed using patches extracted at the original
+feature resolution, thereby reducing the computational
+cost of global matching.
+This combination of content-based patch matching
+and weighted reconstruction provides a technical
+foundation for non-local contextual aggregation
+that incorporates local spatial structures.
+
+In building facade parsing, repetitive spatial
+arrangements and appearance similarities among
+elements such as windows and doors provide valuable
+contextual relationships between spatially separated
+regions.
+Tao et al.~\cite{tao2022element} proposed EACNet,
+which aggregates spatially related element features
+through row-context and column-context attention
+branches, exploiting inter-element relationships
+to facilitate element localization.
+For occluded facade parsing, Zhong et al.~
+\cite{zhong2025distinctive} further investigated
+the distinctive modeling of long-range global
+structural information and short-range local
+details to improve feature representations in
+complex scenes.
+As spatial resolution decreases and semantic
+representations become increasingly abstract
+through hierarchical encoding, features at
+intermediate and lower spatial resolutions
+provide a suitable basis for establishing
+content-based associations between regions.
+Considering the repetitive spatial arrangements
+of facade elements, our approach incorporates
+contextual attention into intermediate-to-high-level
+encoder features.
+Through global patch matching, affinity propagation,
+and weighted reconstruction, relevant information
+from spatially separated regions is aggregated
+to enrich the non-local semantic context of
+facade features.

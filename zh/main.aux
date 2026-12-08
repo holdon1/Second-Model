@@ -16,35 +16,41 @@
 \HyPL@Entry{0<</S/D>>}
 \@writefile{toc}{\contentsline {section}{\numberline {1}引言}{1}{section.1}\protected@file@percent }
 \citation{long2015fully}
-\citation{femiani2018facade}
-\citation{ma2021pyramid}
-\citation{liu2017deepfacade}
+\citation{liu2020deepfacade}
 \citation{dai2021residential}
-\citation{wang2024improving}
-\citation{xie2021segformer}
-\@writefile{toc}{\contentsline {section}{\numberline {2}相关工作}{3}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}深度学习建筑立面语义分割}{3}{subsection.2.1}\protected@file@percent }
-\citation{cai2023efficientvit}
-\citation{yan2024multiscale}
-\citation{shim2023feedformer}
-\citation{fu2025segman}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}语义分割中的多尺度特征建模}{4}{subsection.2.2}\protected@file@percent }
-\citation{xu2023pidnet}
-\citation{chen2024freqfusion}
-\citation{tan2022semantic}
-\citation{chen2024deanet}
+\citation{ma2021pyramid}
 \citation{tao2022element}
-\citation{zhang2024occfacade}
+\citation{strudel2021segmenter}
+\citation{xie2021segformer}
+\citation{wang2024improving}
+\citation{zhu2026glnet}
+\@writefile{toc}{\contentsline {section}{\numberline {2}相关工作}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}基于深度学习的建筑立面语义分割}{3}{subsection.2.1}\protected@file@percent }
 \citation{zhong2025distinctive}
 \citation{zhong2026facade}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}边界感知与结构上下文建模}{5}{subsection.2.3}\protected@file@percent }
-\citation{rocco2018neighbourhood}
-\citation{cho2023cats}
-\citation{jiang2025semmatcher}
+\citation{zhao2017pspnet}
+\citation{chen2017rethinking}
+\citation{ma2021pyramid}
+\citation{ding2019acnet}
+\citation{hou2020strip}
+\citation{guo2022segnext}
+\citation{wang2025hypersegmenter}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}多尺度与方向性特征建模}{4}{subsection.2.2}\protected@file@percent }
+\citation{zhong2026facade}
+\citation{zhu2026glnet}
+\citation{wang2018nonlocal}
+\citation{fu2019dual}
+\citation{huang2019ccnet}
+\citation{yuan2020object}
+\citation{fu2025segman}
+\citation{yu2018generative}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}非局部上下文建模}{5}{subsection.2.3}\protected@file@percent }
+\citation{tao2022element}
+\citation{zhong2025distinctive}
+\citation{xie2021segformer}
 \@writefile{toc}{\contentsline {section}{\numberline {3}方法}{6}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}整体框架}{6}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:overall_architecture}{{3.1}{6}{整体框架}{subsection.3.1}{}}
-\citation{xie2021segformer}
 \citation{xie2021segformer}
 \newlabel{eq:hierarchical_features}{{1}{7}{整体框架}{equation.1}{}}
 \newlabel{eq:feature_enhancement}{{2}{7}{整体框架}{equation.2}{}}
@@ -56,7 +62,7 @@
 \newlabel{eq:segmentation_map}{{5}{8}{整体框架}{equation.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}轴向多尺度结构增强模块}{8}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:amse}{{3.2}{8}{轴向多尺度结构增强模块}{subsection.3.2}{}}
-\newlabel{eq:amse_input}{{6}{9}{轴向多尺度结构增强模块}{equation.6}{}}
+\newlabel{eq:amse_input}{{6}{8}{轴向多尺度结构增强模块}{equation.6}{}}
 \newlabel{eq:amse_horizontal}{{7}{9}{轴向多尺度结构增强模块}{equation.7}{}}
 \newlabel{eq:amse_vertical}{{8}{9}{轴向多尺度结构增强模块}{equation.8}{}}
 \newlabel{eq:amse_span}{{9}{9}{轴向多尺度结构增强模块}{equation.9}{}}
@@ -74,10 +80,10 @@
 \newlabel{eq:cam_similarity}{{16}{12}{上下文注意力模块}{equation.16}{}}
 \newlabel{eq:cam_diagonal_aggregation}{{17}{12}{上下文注意力模块}{equation.17}{}}
 \newlabel{eq:cam_affinity_fusion}{{18}{12}{上下文注意力模块}{equation.18}{}}
+\citation{riemenschneider2014learning}
 \newlabel{eq:cam_attention}{{19}{13}{上下文注意力模块}{equation.19}{}}
 \newlabel{eq:cam_reconstruction}{{20}{13}{上下文注意力模块}{equation.20}{}}
 \newlabel{eq:cam_output}{{21}{13}{上下文注意力模块}{equation.21}{}}
-\citation{riemenschneider2014learning}
 \citation{wang2024improving}
 \citation{xu2025highresolution}
 \citation{xu2025hznudataset}
@@ -105,41 +111,42 @@
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的定量比较}{15}{subsection.4.3}\protected@file@percent }
 \bibstyle{ieeetr}
 \bibdata{references}
 \bibcite{liu2017deepfacade}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的定量比较}{15}{subsection.4.3}\protected@file@percent }
 \bibcite{dai2021residential}{2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}分割结果定性比较}{16}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模块消融实验}{16}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}模型复杂度与推理效率}{16}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{16}{section.5}\protected@file@percent }
 \bibcite{wang2024improving}{3}
 \bibcite{xie2021segformer}{4}
 \bibcite{tao2022element}{5}
 \bibcite{zhang2024occfacade}{6}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}分割结果定性比较}{17}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模块消融实验}{17}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}模型复杂度与推理效率}{17}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{17}{section.5}\protected@file@percent }
 \bibcite{zhong2025distinctive}{7}
 \bibcite{xu2023pidnet}{8}
 \bibcite{tan2022semantic}{9}
 \bibcite{rocco2018neighbourhood}{10}
 \bibcite{long2015fully}{11}
-\bibcite{femiani2018facade}{12}
+\bibcite{liu2020deepfacade}{12}
 \bibcite{ma2021pyramid}{13}
-\bibcite{cai2023efficientvit}{14}
-\bibcite{yan2024multiscale}{15}
-\bibcite{shim2023feedformer}{16}
-\bibcite{fu2025segman}{17}
-\bibcite{chen2024freqfusion}{18}
-\bibcite{chen2024deanet}{19}
-\bibcite{zhong2026facade}{20}
-\bibcite{cho2023cats}{21}
-\bibcite{jiang2025semmatcher}{22}
-\bibcite{liu2020deepfacade}{23}
-\bibcite{zhu2026glnet}{24}
-\bibcite{yu2018generative}{25}
-\bibcite{riemenschneider2014learning}{26}
-\bibcite{xu2025highresolution}{27}
-\bibcite{xu2025hznudataset}{28}
-\bibcite{zhao2017pspnet}{29}
-\bibcite{strudel2021segmenter}{30}
+\bibcite{strudel2021segmenter}{14}
+\bibcite{zhu2026glnet}{15}
+\bibcite{zhong2026facade}{16}
+\bibcite{zhao2017pspnet}{17}
+\bibcite{chen2017rethinking}{18}
+\bibcite{ding2019acnet}{19}
+\bibcite{hou2020strip}{20}
+\bibcite{guo2022segnext}{21}
+\bibcite{wang2025hypersegmenter}{22}
+\bibcite{wang2018nonlocal}{23}
+\bibcite{fu2019dual}{24}
+\bibcite{huang2019ccnet}{25}
+\bibcite{yuan2020object}{26}
+\bibcite{fu2025segman}{27}
+\bibcite{yu2018generative}{28}
+\bibcite{riemenschneider2014learning}{29}
+\bibcite{xu2025highresolution}{30}
+\bibcite{xu2025hznudataset}{31}
 \gdef \@abspage@last{20}

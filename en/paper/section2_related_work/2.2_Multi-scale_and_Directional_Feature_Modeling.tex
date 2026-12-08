@@ -1,0 +1,76 @@
+
+\subsection{Multi-scale and Directional Feature Modeling}
+
+Multi-scale feature modeling is an important approach
+to capturing information over different spatial extents
+in semantic segmentation.
+Variations in object size, shape, and spatial distribution
+have motivated the development of various spatial
+aggregation strategies to enrich multi-scale feature
+representations.
+Zhao et al.~\cite{zhao2017pspnet} proposed the Pyramid
+Scene Parsing Network (PSPNet), which aggregates local
+and global contextual information through spatial
+pooling at multiple scales.
+Chen et al.~\cite{chen2017rethinking} employed atrous
+convolutions with different dilation rates in DeepLabv3
+to capture contextual features over varying spatial
+extents by adjusting the convolutional sampling intervals.
+For building facade segmentation, Ma et al.~
+\cite{ma2021pyramid} developed Pyramid ALKNet, combining
+atrous large-kernel convolutions with pyramid-based
+feature modeling to enlarge spatial receptive fields
+and facilitate contextual interactions among facade
+elements.
+These approaches enrich feature representations for
+objects of different scales by varying the spatial
+extent of feature aggregation.
+
+The shape of spatial aggregation regions also plays
+an important role in structural feature representation.
+Ding et al.~\cite{ding2019acnet} proposed ACNet, which
+strengthens the central skeleton of convolutional
+kernels through parallel square, horizontal, and
+vertical convolution branches and converts the
+multi-branch structure into a standard convolution
+through structural reparameterization.
+Hou et al.~\cite{hou2020strip} introduced strip pooling,
+which employs elongated horizontal and vertical
+pooling regions to aggregate directional contextual
+information, extending conventional square-shaped
+spatial pooling.
+Guo et al.~\cite{guo2022segnext} developed a multi-scale
+convolutional attention module in SegNeXt, combining
+horizontal and vertical depthwise strip convolutions
+of different kernel sizes to aggregate multi-scale
+spatial information and modulate input features with
+the resulting attention weights.
+More recently, Wang et al.~\cite{wang2025hypersegmenter}
+proposed HyperSegmenter, employing orthogonal
+anisotropic large-kernel convolutions in the encoder
+to further explore spatial feature modeling with
+different axial coverage in efficient semantic
+segmentation.
+These studies highlight spatial extent and sampling
+geometry as two important design dimensions of
+convolutional feature modeling.
+
+Facade elements such as windows, doors, columns,
+and floor divisions exhibit distinct horizontal and
+vertical extensions, and incorporating architectural
+structure priors provides valuable spatial information
+for facade parsing \cite{zhong2026facade}.
+Meanwhile, extracting fine-grained local spatial
+information remains an important challenge in parsing
+high-resolution facade images \cite{zhu2026glnet}.
+Considering variations in the orientation and spatial
+extent of facade elements, local structural modeling
+benefits from aggregating features along the direction
+of structural extension while incorporating neighboring
+information along the orthogonal axis.
+Building on these studies, our approach employs parallel
+anisotropic depthwise convolutions with different
+dilation rates along their major axes, integrating
+feature responses across orientations and spatial
+scales to enrich the local structural representation
+of facade elements.
