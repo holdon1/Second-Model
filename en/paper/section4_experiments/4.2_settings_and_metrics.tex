@@ -1,8 +1,137 @@
+
 \subsection{Experimental Settings and Evaluation Metrics}
-\textbf{Experimental Settings.} In the training configuration, the batch size is set to 1, the number of training epochs to 60, and the gradient accumulation interval to one iteration. The initial learning rate and weight decay coefficient are both configured as \(1\times10^{-4}\), while the learning rate decay parameter is set to 0.9. The image crop size is configured as \(640\times640\) pixels, and the sliding-window stride ratio is set to 0.5.
 
-\textbf{Evaluation Procedure.} The evaluation pipeline is implemented in PyTorch. After the network is constructed according to the configuration, the saved model weights are loaded with strict parameter matching, and the network is switched to evaluation mode. Evaluation samples are loaded sequentially without shuffling, using a batch size of 1 and four data-loading workers. Once the model and data have been loaded, the evaluation function is called to assess segmentation performance.
+The proposed facade semantic segmentation network is
+implemented using the PyTorch framework, and experiments
+are conducted on two NVIDIA GeForce RTX 4090 GPUs with
+CUDA 12.3.
+The encoder is initialized with pretrained MiT-B2
+weights \cite{xie2021segformer}, and distributed data
+parallel (DDP) and automatic mixed precision (AMP) are
+employed during training.
+The proposed model is trained for 120 epochs on each
+of the three datasets with an input size of
+$640\times640$ pixels.
+The batch size is set to 4 per GPU, resulting in a
+total batch size of 8.
+The AdamW optimizer is employed with momentum parameters
+$\beta_1$ and $\beta_2$ set to 0.9 and 0.95, respectively.
+The initial learning rate and weight decay are set to
+$1\times10^{-4}$ and $5\times10^{-3}$, respectively.
+A polynomial learning rate decay schedule with a power
+of 0.9 is adopted to progressively adjust the learning
+rate throughout training.
+The network is optimized using pixel-wise cross-entropy
+loss, with pixels assigned an ignore label of 255
+excluded from loss computation.
 
-\textbf{Evaluation Metrics.} Pixel accuracy (Acc) and mean intersection over union (mIoU) are used to evaluate building facade semantic segmentation performance. Acc measures the proportion of correctly classified pixels among all valid evaluation pixels, reflecting overall pixel classification performance. mIoU is computed by calculating the intersection over union between the predicted and ground-truth regions for each semantic class and then averaging across classes. Because Acc is more strongly influenced by classes occupying larger image regions, its combined use with mIoU provides complementary assessments of overall classification accuracy and class-level region overlap.
+Considering the differences in image dimensions and
+scene characteristics among the three datasets,
+dataset-specific preprocessing strategies are adopted.
+For the CFP dataset, training images and their
+corresponding semantic annotations are resized and
+subsequently subjected to random rotation, random
+cropping, and random horizontal flipping to obtain
+training samples of $640\times640$ pixels.
+For the RueMonge 2014 and CMP Facade datasets, RGB
+images and their corresponding semantic annotations
+are resized to $640\times640$ pixels using bilinear
+and nearest-neighbor interpolation, respectively.
+Synchronized horizontal flipping is applied to images
+and annotations during training with a probability
+of 0.5.
+All RGB images are normalized using channel-wise mean
+values of $(0.485,0.456,0.406)$ and standard deviations
+of $(0.229,0.224,0.225)$.
+Random data augmentation is disabled during validation
+and testing.
 
-% Image location in source manuscript: https://cdn.nlark.com/yuque/0/2026/png/59625955/1794900914339-3033c3f2-1b52-45c2-8e9e-7a3286c740fa.png
+During inference, a sliding-window strategy is adopted
+for the larger images in the CFP dataset, with a
+window size of $640\times640$ pixels and a stride
+of 320 pixels.
+Prediction scores from overlapping windows are averaged,
+and the final semantic segmentation map is obtained by
+assigning each pixel to the category with the highest
+aggregated prediction score.
+Images from the RueMonge 2014 and CMP Facade datasets
+are resized to the network input size during
+preprocessing and are therefore processed using a
+single window.
+The model checkpoint achieving the highest mIoU on
+the validation set is selected during training, and
+the final performance is evaluated on the independent
+test set.
+% Before finalizing the manuscript, verify the test-set
+% loading procedure and distributed metric aggregation
+% against the stated evaluation protocol.
+
+Intersection over Union (IoU), mean Intersection over
+Union (mIoU), Pixel Accuracy (Acc), and mean Class
+Accuracy (mAcc) are employed to evaluate semantic
+segmentation performance.
+Let $\mathbf{M}\in\mathbb{R}^{K\times K}$ denote
+the confusion matrix constructed from all valid
+evaluation pixels, where $K$ is the number of
+semantic categories predicted by the model.
+Each entry $M_{ij}$ represents the number of pixels
+belonging to ground-truth category $i$ and predicted
+as category $j$.
+For the $i$-th semantic category, IoU measures the
+ratio between the intersection and union of the
+predicted and ground-truth regions:
+
+\begin{equation}
+    \operatorname{IoU}_i =
+    \frac{M_{ii}}
+    {\sum_{j=1}^{K}M_{ij}
+    +\sum_{j=1}^{K}M_{ji}-M_{ii}}.
+    \label{eq:iou}
+\end{equation}
+
+The mIoU is calculated by averaging the IoU values
+across the evaluated semantic categories, reflecting
+the overall class-level segmentation performance:
+
+\begin{equation}
+    \operatorname{mIoU} =
+    \frac{1}{|\mathcal{C}_{I}|}
+    \sum_{i\in\mathcal{C}_{I}}
+    \operatorname{IoU}_i,
+    \label{eq:miou}
+\end{equation}
+
+Pixel Accuracy measures the proportion of correctly
+classified pixels among all valid evaluation pixels:
+
+\begin{equation}
+    \operatorname{Acc} =
+    \frac{\sum_{i=1}^{K}M_{ii}}
+    {\sum_{i=1}^{K}\sum_{j=1}^{K}M_{ij}}.
+    \label{eq:pixel_accuracy}
+\end{equation}
+
+Mean Class Accuracy is obtained by averaging the
+pixel classification accuracy across the evaluated
+semantic categories:
+
+\begin{equation}
+    \operatorname{mAcc} =
+    \frac{1}{|\mathcal{C}_{A}|}
+    \sum_{i\in\mathcal{C}_{A}}
+    \frac{M_{ii}}{\sum_{j=1}^{K}M_{ij}},
+    \label{eq:mean_class_accuracy}
+\end{equation}
+
+where $\mathcal{C}_{I}$ and $\mathcal{C}_{A}$ denote
+the sets of semantic categories selected according
+to the evaluation protocol of each dataset for which
+IoU and class accuracy are defined, respectively.
+IoU evaluates the segmentation performance of individual
+architectural and scene categories.
+The mIoU and mAcc characterize class-level performance
+in terms of region overlap and category recognition,
+respectively, while Acc reflects the overall pixel
+classification accuracy.
+The mIoU is adopted as the primary evaluation metric
+in this study.

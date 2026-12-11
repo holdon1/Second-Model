@@ -1,11 +1,113 @@
-\subsection{实验设置和评估指标}
-\textbf{实验设置。} 训练配置中的批量大小设为 1，训练轮数设为 60，梯度累积步数设为 1。初始学习率配置为 \(1\times10^{-4}\)，权重衰减系数为 \(1\times10^{-4}\)，学习率衰减参数为 0.9。图像裁剪尺寸参数设为 \(640\times640\)，滑动步幅比例参数设为 0.5。
 
-\textbf{评估流程。} 评估程序基于 PyTorch 实现。根据配置构建网络后，加载保存的模型权重，并通过严格匹配检查确保权重与模型参数一致，随后将网络切换至评估模式。评估数据采用顺序采样方式加载，不进行随机打乱，批量大小设为 4，数据加载工作进程数设为 4。完成模型和数据加载后，调用评估函数计算分割性能。
+\subsection{实验设置与评价指标}
 
-\textbf{评价指标。} 本文采用像素准确率（pixel accuracy，Acc）和平均交并比（mean intersection over union，mIoU）评价建筑立面语义分割性能。Acc 表示正确分类的像素数量占全部有效评价像素数量的比例，用于衡量整体像素分类表现。mIoU 首先计算各类别预测区域与真实标注区域的交并比，再对类别求平均，以评价不同语义区域的分割质量。由于 Acc 更容易受到像素占比较大类别的影响，结合 mIoU 可以从整体分类准确性和类别区域重叠程度两个方面评价模型性能。
+本文采用 PyTorch 深度学习框架实现所提出的
+建筑立面语义分割网络，实验在两块 NVIDIA
+GeForce RTX 4090 GPU 上进行，CUDA 版本为 12.3。
+网络采用预训练的 MiT-B2 权重初始化编码器
+\cite{xie2021segformer}，并使用分布式数据并行
+（Distributed Data Parallel，DDP）与自动混合精度
+（Automatic Mixed Precision，AMP）进行训练。
+本文模型在三个数据集上的训练轮数均设置为 120，
+输入图像尺寸为 $640\times640$ 像素，
+每块 GPU 的批量大小为 4，全局批量大小为 8。
+训练采用 AdamW 优化器，动量参数 $\beta_1$ 和
+$\beta_2$ 分别设置为 0.9 和 0.95，初始学习率为
+$1\times10^{-4}$，权重衰减系数为 $5\times10^{-3}$。
+采用多项式学习率衰减策略逐步调整训练过程中的
+学习率，衰减指数设置为 0.9。
+模型使用像素级交叉熵损失函数进行优化，
+标记为 255 的忽略像素不参与损失计算。
 
-类别公式
+考虑到三个数据集在原始图像尺寸和场景构成方面
+存在差异，本文采用相应的数据预处理策略。
+对于 CFP 数据集，训练阶段首先对图像及其语义
+标注进行尺寸调整，随后进行随机旋转、随机裁剪
+和随机水平翻转，获得尺寸为 $640\times640$
+的训练样本。
+对于 RueMonge 2014 和 CMP Facade 数据集，
+分别采用双线性插值和最近邻插值将 RGB 图像
+及其对应语义标注调整至 $640\times640$ 像素，
+并在训练阶段以 0.5 的概率对图像和标注进行
+同步水平翻转。
+三个数据集均采用相同的 RGB 图像归一化参数，
+各通道均值分别为 $(0.485,0.456,0.406)$，
+标准差分别为 $(0.229,0.224,0.225)$。
+验证与测试阶段不使用随机数据增强。
 
+在推理阶段，对于 CFP 数据集中的较大尺寸图像，
+采用滑动窗口策略进行语义预测，窗口尺寸设置为
+$640\times640$ 像素，步幅设置为 320 像素。
+对于相邻窗口的重叠区域，对模型输出的类别预测
+分数进行平均融合，并沿类别维度选取预测分数
+最大的类别，获得完整的语义分割结果。
+RueMonge 2014 和 CMP Facade 数据集的图像在
+预处理阶段已调整至网络输入尺寸，因此采用
+单窗口完成语义预测。
+模型训练过程中根据验证集上的最高 mIoU
+选取模型权重，并在独立测试集上进行最终性能评价。
+% 定稿前确认独立测试集加载与分布式验证指标汇总
+% 均已按照上述实验协议实现。
 
-% Image location in source manuscript: https://cdn.nlark.com/yuque/0/2026/png/59625955/1794900914339-3033c3f2-1b52-45c2-8e9e-7a3286c740fa.png
+本文采用交并比（Intersection over Union，IoU）、
+平均交并比（mean Intersection over Union，mIoU）、
+像素准确率（Pixel Accuracy，Acc）和平均类别
+准确率（mean Class Accuracy，mAcc）评价模型
+的语义分割性能。
+设 $\mathbf{M}\in\mathbb{R}^{K\times K}$ 为
+基于全部有效评价像素构建的混淆矩阵，
+其中 $K$ 表示模型输出的语义类别数量，
+$M_{ij}$ 表示真实类别为 $i$ 且预测类别为 $j$
+的像素数量。
+第 $i$ 个语义类别的 IoU 定义为预测区域与真实
+标注区域的交集和并集之比：
+
+\begin{equation}
+    \operatorname{IoU}_i =
+    \frac{M_{ii}}
+    {\sum_{j=1}^{K}M_{ij}
+    +\sum_{j=1}^{K}M_{ji}-M_{ii}}.
+    \label{eq:iou}
+\end{equation}
+
+mIoU 通过对参与评价的各语义类别的 IoU 取平均，
+衡量模型的整体类别级分割性能：
+
+\begin{equation}
+    \operatorname{mIoU} =
+    \frac{1}{|\mathcal{C}_{I}|}
+    \sum_{i\in\mathcal{C}_{I}}
+    \operatorname{IoU}_i,
+    \label{eq:miou}
+\end{equation}
+
+像素准确率 Acc 表示正确分类的像素数量占全部
+有效评价像素数量的比例：
+
+\begin{equation}
+    \operatorname{Acc} =
+    \frac{\sum_{i=1}^{K}M_{ii}}
+    {\sum_{i=1}^{K}\sum_{j=1}^{K}M_{ij}}.
+    \label{eq:pixel_accuracy}
+\end{equation}
+
+平均类别准确率 mAcc 通过对各语义类别的像素
+分类准确率取平均，衡量模型对不同类别的
+平均识别能力：
+
+\begin{equation}
+    \operatorname{mAcc} =
+    \frac{1}{|\mathcal{C}_{A}|}
+    \sum_{i\in\mathcal{C}_{A}}
+    \frac{M_{ii}}{\sum_{j=1}^{K}M_{ij}},
+    \label{eq:mean_class_accuracy}
+\end{equation}
+
+其中，$\mathcal{C}_{I}$ 和 $\mathcal{C}_{A}$
+分别表示按照各数据集评价协议选定的、具有有效
+IoU 和类别准确率定义的语义类别集合。
+IoU 用于分析不同建筑构件及场景类别的分割性能，
+mIoU 和 mAcc 分别从区域重叠与类别识别角度
+评价模型的整体类别级性能，Acc 则反映整体
+像素分类的准确程度。
+本文以 mIoU 作为主要评价指标。
