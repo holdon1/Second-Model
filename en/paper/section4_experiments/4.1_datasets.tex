@@ -1,10 +1,77 @@
+
 \subsection{Datasets}
-\textbf{RueMonge 2014.} The RueMonge 2014 dataset, introduced by Riemenschneider et al., contains 428 high-resolution, multiview images acquired along approximately 700 m of Rue Monge in Paris, France. Its 2D facade semantic segmentation task involves seven target categories: door, shop, balcony, window, wall, roof, and sky. The dataset includes images of the same buildings captured from different viewpoints, supporting the evaluation of facade element recognition and region segmentation under viewpoint variations.
-\cite{riemenschneider2014learning}
+Experiments are conducted on three publicly available
+building facade datasets: RueMonge 2014, Comprehensive
+Facade Parsing (CFP), and CMP Facade.
+These datasets differ in image resolution, architectural
+style, element distribution, and scene complexity,
+providing complementary benchmarks for evaluating facade
+semantic segmentation under diverse urban conditions.
+The image subsets and splits used in our experiments
+are summarized in Table~\ref{tab:dataset_statistics}.
 
-\textbf{CFP.} The Comprehensive Facade Parsing (CFP) dataset comprises 602 street-view images with a resolution of \(2560\times1440\) pixels, collected across six cities: Osaka, Tokyo, Toronto, Shanghai, Nanjing, and Nanchang. It provides annotations for nine semantic categories: building, window, door, roof, tree, sky, person, car, and sign. The images cover residential neighborhoods and city centers, featuring diverse viewing angles, multiple buildings within individual images, and occlusions caused by trees and pedestrians. These characteristics support the evaluation of building facade semantic segmentation in complex urban streetscapes.
-\cite{wang2024improving}
+\input{tables/table_dataset_statistics.tex}
 
-\textbf{HZNU Facade 2025.} The HZNU Facade 2025 dataset contains 624 high-resolution building facade images collected in Hangzhou, China, with an average resolution of \(4056\times3856\) pixels. Acquired using cameras and unmanned aerial vehicles, the images cover diverse architectural styles in commercial and residential areas under varying illumination conditions, including direct sunlight and backlighting. The dataset provides annotations for six semantic categories: building, car, tree, window, sky, and door. It includes 43,277 annotated window instances, supporting the evaluation of densely distributed facade elements.
-\cite{xu2025highresolution} Both original and perspective-corrected versions are available. This study uses the original version to retain the perspective characteristics of the captured images.
-\cite{xu2025hznudataset}
+\textbf{RueMonge 2014.}
+Introduced by Riemenschneider et al.~
+\cite{riemenschneider2014learning}, the RueMonge 2014
+dataset comprises 428 multi-view facade images captured
+along Rue Monge in Paris, France.
+The images have a resolution of $800\times1067$ pixels,
+and the 2D semantic segmentation task covers seven
+target categories: door, shop, balcony, window,
+wall, roof, and sky.
+For our experiments, we combine the 113 training images
+and 119 annotated test images from the original 2D
+protocol, yielding a subset of 232 annotated images.
+We repartition this subset into 186 training,
+23 validation, and 23 test images, approximating
+an $8:1:1$ ratio.
+The dataset contains facade images acquired from
+different viewpoints, featuring relatively regular
+element arrangements and repetitive geometric structures.
+These characteristics provide a basis for evaluating
+local structural representations and spatial modeling
+of architectural elements.
+
+\textbf{CFP.}
+The Comprehensive Facade Parsing dataset introduced
+by Wang et al.~\cite{wang2024improving} contains
+602 street-view images with a resolution of
+$2560\times1440$ pixels.
+The images were collected across six cities:
+Osaka, Tokyo, Toronto, Shanghai, Nanjing, and Nanchang.
+The dataset provides annotations for nine semantic
+categories: building, window, door, roof, tree,
+sky, person, car, and sign.
+Covering residential neighborhoods and urban centers,
+the dataset includes scenes with multiple buildings,
+varying viewpoints, diverse illumination conditions,
+and foreground occlusions.
+These characteristics make CFP a challenging benchmark
+for facade semantic segmentation in complex urban
+streetscapes.
+
+\textbf{CMP Facade.}
+Introduced by Tyleček and Šára~\cite{Tylecek13},
+the CMP Facade Database comprises 606 rectified facade
+images collected from multiple sources, covering
+buildings in different cities and diverse architectural
+styles.
+The dataset is divided into two subsets: CMP-base,
+containing 378 images of planar facades with strong
+structural regularity, and CMP-extended, containing
+228 images of more irregular and non-planar facades,
+including scenes with substantial vegetation occlusion.
+The dataset defines 12 annotation classes, including
+facade, molding, cornice, pillar, window, door, sill,
+blind, balcony, shop, deco, and background.
+Its annotations represent facade elements using
+rectangular regions that allow overlapping and nested
+structures, from which pixel-wise label maps can be
+generated according to a predefined depth order.
+The combination of regular facade layouts, fine-grained
+architectural elements, and complex spatial arrangements
+provides a benchmark for evaluating facade parsing
+methods across different structural patterns.
+
