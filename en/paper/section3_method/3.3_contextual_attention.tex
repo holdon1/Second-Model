@@ -32,6 +32,19 @@ spatially separated regions into the current feature
 representation, enriching the non-local semantic context
 of the third-stage features.
 
+The architecture of CAM is shown in
+Fig.~\ref{fig:cam_architecture}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/cam_12.3.pdf}
+    \caption{Architecture and key operations of CAM.
+    (a) Matching and reconstruction branches.
+    (b) Global patch association, affinity propagation, and weighted
+    contextual reconstruction using the reconstruction patch bank.}
+    \label{fig:cam_architecture}
+\end{figure}
+
 Let the input of CAM be the output features of the third
 encoding stage:
 

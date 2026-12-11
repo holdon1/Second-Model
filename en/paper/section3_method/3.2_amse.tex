@@ -25,6 +25,19 @@ aggregation. The module consists of four parallel anisotropic
 depthwise convolution branches, a channel fusion layer, and
 a residual connection.
 
+The architecture of AMSE is shown in
+Fig.~\ref{fig:amse_architecture}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/amse_v12.3.pdf}
+    \caption{Architecture of AMSE. Four anisotropic depthwise convolution
+    branches aggregate horizontal and vertical features at two sampling
+    scales. Their outputs are concatenated and projected to $C$ channels,
+    followed by batch normalization and residual addition.}
+    \label{fig:amse_architecture}
+\end{figure}
+
 Let the input of AMSE be the output features of the second
 encoding stage:
 

@@ -17,6 +17,18 @@ AMSE），通过具有方向性的多尺度空间采样聚合局部特征，
 该模块由四个并行的各向异性深度卷积分支、通道融合层和
 残差连接组成。
 
+AMSE 的结构如图~\ref{fig:amse_architecture} 所示。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/amse_v12.3.pdf}
+    \caption{AMSE 模块结构。四个各向异性深度卷积分支分别在
+    两种采样尺度下聚合水平与垂直方向特征，随后沿通道维度
+    拼接，并投影至 $C$ 个通道，经批归一化后与输入特征
+    进行残差相加。}
+    \label{fig:amse_architecture}
+\end{figure}
+
 设 AMSE 的输入为编码器第二阶段的输出特征：
 
 \begin{equation}

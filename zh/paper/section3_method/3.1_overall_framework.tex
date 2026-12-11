@@ -16,6 +16,16 @@
 两类特征与编码器提取的其他层级特征共同参与解码，实现
 建筑立面的像素级语义预测。
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/整体框架图_v12.3.pdf}
+    \caption{本文提出的建筑立面语义分割网络整体架构。
+    MiT-B2 编码器提取四个层级的特征，AMSE 增强第二阶段
+    特征，CAM 通过特征块关联与上下文建模重建第三阶段特征。
+    MLP 解码器对齐并融合多层级特征，生成语义分割图。}
+    \label{fig:overall_architecture}
+\end{figure}
+
 给定输入图像
 $I\in\mathbb{R}^{B\times3\times H\times W}$，
 编码器采用 MiT-B2 架构 \cite{xie2021segformer}，

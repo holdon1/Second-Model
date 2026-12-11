@@ -21,6 +21,18 @@
 区域中的相关信息融入当前特征表示，丰富第三阶段特征的
 非局部语义上下文。
 
+CAM 的结构如图~\ref{fig:cam_architecture} 所示。
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/cam_12.3.pdf}
+    \caption{CAM 模块结构及关键操作。
+    （a）匹配分支与重建分支；
+    （b）全局特征块关联、关联传播，以及利用重建特征块集合
+    进行的加权上下文重建。}
+    \label{fig:cam_architecture}
+\end{figure}
+
 设 CAM 的输入为编码器第三阶段的输出特征：
 
 \begin{equation}

@@ -21,6 +21,18 @@ and contextual reconstruction. The resulting features are
 integrated with the remaining hierarchical encoder representations
 to produce pixel-wise semantic predictions.
 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/整体框架图_v12.3.pdf}
+    \caption{Overall architecture of the proposed facade semantic
+    segmentation network. The MiT-B2 encoder extracts four hierarchical
+    feature maps. AMSE enhances the second-stage features, and CAM
+    reconstructs the third-stage features through patch association
+    and contextual modeling. The MLP decoder aligns and fuses the
+    multi-level features to produce the segmentation map.}
+    \label{fig:overall_architecture}
+\end{figure}
+
 Given an input image
 $I\in\mathbb{R}^{B\times3\times H\times W}$,
 the encoder adopts the MiT-B2 architecture
