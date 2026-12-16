@@ -1,5 +1,6 @@
-\input{tables/table_module_ablation.tex}
+
 \subsection{Ablation Study}
+\label{sec:ablation}
 
 To evaluate the effectiveness of the Axial Multi-scale
 Structural Enhancement (AMSE) module and the Contextual
@@ -7,50 +8,51 @@ Attention Module (CAM), ablation experiments are conducted
 on the CFP, CMP Facade, and RueMonge 2014 datasets.
 A network consisting of a MiT-B2 encoder and a lightweight
 MLP decoder is employed as the baseline.
-AMSE and CAM are introduced into the output features of
-the second and third encoding stages, respectively.
-Four module configurations are evaluated to investigate
-their individual and combined contributions to semantic
-segmentation performance.
-The results are presented in Table~\ref{tab:module_ablation}.
+AMSE and CAM are applied to the output features of the
+second and third encoding stages, respectively, yielding
+four configurations to evaluate their individual and
+combined contributions.
+All configurations follow the same data splits, training
+settings, and evaluation protocol.
+The experimental results are presented in
+Table~\ref{tab:module_ablation}.
 
 \input{tables/table_module_ablation.tex}
 
-Introducing AMSE alone improves the mIoU by 2.2, 1.2,
-and 0.6 percentage points on the CFP, CMP Facade, and
-RueMonge 2014 datasets, respectively.
-The consistent improvements across the three datasets
-indicate that aggregating local features along horizontal
-and vertical directions at different spatial spans
-contributes to the structural representation of facade
-elements.
-Introducing CAM alone yields mIoU improvements of 2.0,
-1.0, and 0.4 percentage points on the three datasets,
-respectively.
-These results demonstrate the effectiveness of incorporating
-non-local contextual matching into the third encoding stage
-and support the use of feature associations between
-spatially separated regions to enrich semantic contextual
-representations.
+Introducing AMSE alone yields mIoU values of 67.3\%,
+57.6\%, and 77.5\% on the CFP, CMP Facade, and
+RueMonge 2014 datasets, respectively, corresponding
+to improvements of 2.2, 1.2, and 0.6 percentage points
+over the baseline.
+These improvements demonstrate the effectiveness of
+multi-scale local feature aggregation along horizontal
+and vertical directions for facade semantic segmentation.
+Introducing CAM alone improves the mIoU by 2.0, 1.0,
+and 0.4 percentage points on the three datasets,
+respectively, demonstrating the effectiveness of
+non-local contextual matching in facade semantic
+segmentation.
+Both modules yield larger individual improvements on
+CFP, suggesting that local structural enhancement and
+non-local semantic context modeling are particularly
+beneficial in complex urban streetscapes.
 
 When AMSE and CAM are jointly incorporated, the network
-achieves the best performance among the four configurations
-on all three datasets, with mIoU values of 68.4\%, 58.5\%,
-and 78.7\%, respectively.
-Compared with the baseline, these results correspond to
-improvements of 3.3, 2.1, and 1.8 percentage points.
-The joint configuration consistently outperforms those
-incorporating either module individually, indicating
-the complementary roles of the two modules in feature
-enhancement.
-AMSE focuses on multi-scale representations of local
-directional structures, while CAM establishes semantic
-associations between spatially separated regions through
-non-local feature matching.
-The enhanced representations are integrated through
-multi-level feature fusion in the decoding stage,
-jointly improving the representation of facade structures
-and semantic information.
-These results support the proposed strategy of enhancing
-local geometric structures and modeling non-local semantic
-context at different encoding stages.
+achieves the highest mIoU among the four configurations
+on all three datasets, reaching 68.4\%, 58.5\%, and
+78.7\%, respectively.
+These results correspond to improvements of 3.3, 2.1,
+and 1.8 percentage points over the baseline.
+Compared with the configuration incorporating AMSE alone,
+the joint configuration achieves further improvements
+of 1.1, 0.9, and 1.2 percentage points, respectively.
+Notably, on RueMonge 2014, the individual improvements
+of AMSE and CAM are 0.6 and 0.4 percentage points,
+whereas their combined improvement reaches 1.8
+percentage points, indicating the potential benefit
+of integrating the two feature enhancement mechanisms.
+The results across the three datasets support the
+complementary roles of AMSE and CAM and the proposed
+strategy of enhancing local geometric representations
+and modeling non-local semantic context at different
+encoding stages.
