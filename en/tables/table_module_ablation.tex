@@ -1,15 +1,26 @@
-\begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
-model & mIou & ACC & Class\_Avg \\
-\midrule
-base &  &  &  \\
-base+a &  &  &  \\
-base+b &  &  &  \\
-base+a+b() &  &  &  \\
-\bottomrule
-\end{tabular}}
+\begin{table}[!htbp]
+    \centering
+    \caption{Ablation study of AMSE and CAM on
+    the three facade datasets. All results are
+    reported in mIoU (\%).}
+    \label{tab:module_ablation}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{cccccc}
+        \toprule
+        Baseline & AMSE & CAM & CFP & CMP & RueMonge \\
+        \midrule
+        \checkmark &            &
+        & 65.1 & 56.4 & 76.9 \\
+
+        \checkmark & \checkmark &
+        & 67.3 & 57.6 & 77.5 \\
+
+        \checkmark &            & \checkmark
+        & 67.1 & 57.4 & 77.3 \\
+
+        \checkmark & \checkmark & \checkmark
+        & \textbf{68.4} & \textbf{58.5} & \textbf{78.7} \\
+        \bottomrule
+    \end{tabular}
 \end{table}

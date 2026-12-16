@@ -1,15 +1,25 @@
-\begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccc}
-\toprule
-model & mIou & ACC & Class\_Avg \\
-\midrule
-base &  &  &  \\
-base+a &  &  &  \\
-base+b &  &  &  \\
-base+a+b() &  &  &  \\
-\bottomrule
-\end{tabular}}
+\begin{table}[!htbp]
+    \centering
+    \caption{AMSE 和 CAM 在三个建筑立面数据集上的
+    消融实验结果，评价指标为 mIoU（\%）。}
+    \label{tab:module_ablation}
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{cccccc}
+        \toprule
+        Baseline & AMSE & CAM & CFP & CMP & RueMonge \\
+        \midrule
+        \checkmark &            &
+        & 65.1 & 56.4 & 76.9 \\
+
+        \checkmark & \checkmark &
+        & 67.3 & 57.6 & 77.5 \\
+
+        \checkmark &            & \checkmark
+        & 67.1 & 57.4 & 77.3 \\
+
+        \checkmark & \checkmark & \checkmark
+        & \textbf{68.4} & \textbf{58.5} & \textbf{78.7} \\
+        \bottomrule
+    \end{tabular}
 \end{table}
