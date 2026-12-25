@@ -1,19 +1,94 @@
 \begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccccccc}
-\toprule
-Model & building & window & sky & roof & door & tree & people & car & sign & mIou & ACC & Class\_Avg \\
-\midrule
-PSPNet\cite{zhao2017pspnet} &  &  &  &  &  &  &  &  &  &  &  &  \\
-Segmenter\cite{strudel2021segmenter} &  &  &  &  &  &  &  &  &  &  &  &  \\
-DeepFacade\cite{liu2017deepfacade} &  &  &  &  &  &  &  &  &  &  &  &  \\
-FacMagNet\cite{dai2021residential} &  &  &  &  &  &  &  &  &  &  &  &  \\
-ALKNet\cite{ma2021pyramid} &  &  &  &  &  &  &  &  &  &  &  &  \\
-RTFP\cite{wang2024improving} &  &  &  &  &  &  &  &  &  &  &  &  \\
-GLNet\cite{zhu2026glnet} &  &  &  &  &  &  &  &  &  &  &  &  \\
-Ours &  &  &  &  &  &  &  &  &  &  &  &  \\
-\bottomrule
-\end{tabular}}
+    \centering
+    \caption{Quantitative comparison of semantic segmentation
+    performance on the CFP dataset (\%).
+    The best results are highlighted in bold.}
+    \label{tab:cfp_results}
+    \scriptsize
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccccccc}
+        \toprule
+        Model
+        & Building
+        & Window
+        & Sky
+        & Roof
+        & Door
+        & Tree
+        & People
+        & Car
+        & Sign
+        & mIoU
+        & Acc
+        & mAcc \\
+        \midrule
+
+        PSPNet~\cite{zhao2017pspnet}
+        & 85.7 & 63.2 & 93.8 & 23.8 & 53.2
+        & 58.1 & 66.8 & 92.0 & 15.6
+        & 61.3 & 89.3 & 76.5 \\
+
+        Segmenter~\cite{strudel2021segmenter}
+        & 86.2 & 66.6 & 94.3 & 40.4 & 53.6
+        & 60.2 & 66.9 & \textbf{92.5} & 19.8
+        & 64.5 & 89.9 & 80.8 \\
+
+        SegFormer~\cite{xie2021segformer}
+        & 86.2 & 67.3 & 94.9 & 40.1 & 57.3
+        & 63.3 & 67.7 & 86.1 & 23.2
+        & 65.1 & \textbf{90.0} & 78.1 \\
+
+        DeepFacade~\cite{liu2017deepfacade}
+        & 82.0 & 61.7 & 90.5 & 50.4 & 48.6
+        & 52.5 & 38.4 & 72.0 & 26.0
+        & 58.1 & 87.9 & 79.4 \\
+
+        SegNeXt~\cite{guo2022segnext}
+        & 86.2 & 67.6 & 94.0 & 36.5 & \textbf{58.8}
+        & 56.8 & 67.2 & 90.4 & 17.9
+        & 63.9 & 89.8 & 78.2 \\
+
+        Distinctive Learning~\cite{zhong2025distinctive}
+        & 84.7 & 63.2 & 93.9 & 25.3 & 48.9
+        & 61.5 & 69.1 & 83.0 & 13.6
+        & 60.4 & 88.5 & 72.9 \\
+
+        FacMagNet~\cite{dai2021residential}
+        & 76.5 & 52.3 & 89.9 & 19.3 & 33.1
+        & 50.4 & 18.1 & 42.0 & 8.1
+        & 43.3 & 82.0 & 55.5 \\
+
+        ALKNet~\cite{ma2021pyramid}
+        & 84.1 & 62.2 & 91.5 & 9.0 & 49.0
+        & 53.9 & 59.2 & 83.5 & 4.3
+        & 55.2 & 88.0 & 76.4 \\
+
+        RTFP~\cite{wang2024improving}
+        & 85.5 & 65.3 & 93.2 & \textbf{54.7} & 52.2
+        & 52.9 & 41.5 & 78.0 & \textbf{31.8}
+        & 61.7 & 88.8 & 79.8 \\
+
+        GLNet~\cite{zhu2026glnet}
+        & 85.3 & 67.3 & 94.2 & 43.9 & 57.8
+        & 58.7 & 63.9 & 91.2 & 15.3
+        & 64.2 & 89.3 & 75.9 \\
+
+        \midrule
+
+        \textbf{Ours}
+        & \textbf{88.7}
+        & \textbf{71.0}
+        & \textbf{97.2}
+        & 43.1
+        & 58.6
+        & \textbf{63.4}
+        & \textbf{70.6}
+        & 91.6
+        & 31.4
+        & \textbf{68.4}
+        & \textbf{90.0}
+        & \textbf{83.9} \\
+
+        \bottomrule
+    \end{tabular}}
 \end{table}

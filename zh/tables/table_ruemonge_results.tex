@@ -1,19 +1,89 @@
 \begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccccccc}
-\toprule
-Model & building & window & sky & roof & door & tree & people & car & sign & mIou & ACC & Class\_Avg \\
-\midrule
-PSPNet\cite{zhao2017pspnet} &  &  &  &  &  &  &  &  &  &  &  &  \\
-Segmenter\cite{strudel2021segmenter} &  &  &  &  &  &  &  &  &  &  &  &  \\
-DeepFacade\cite{liu2017deepfacade} &  &  &  &  &  &  &  &  &  &  &  &  \\
-FacMagNet\cite{dai2021residential} &  &  &  &  &  &  &  &  &  &  &  &  \\
-ALKNet\cite{ma2021pyramid} &  &  &  &  &  &  &  &  &  &  &  &  \\
-RTFP\cite{wang2024improving} &  &  &  &  &  &  &  &  &  &  &  &  \\
-GLNet\cite{zhu2026glnet} &  &  &  &  &  &  &  &  &  &  &  &  \\
-Ours &  &  &  &  &  &  &  &  &  &  &  &  \\
-\bottomrule
-\end{tabular}}
+    \centering
+    \caption{RueMonge 2014 数据集上不同语义分割方法的定量对比
+    结果（\%）。各项指标的最优结果以粗体标出。}
+    \label{tab:ruemonge_results}
+    \scriptsize
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccccc}
+        \toprule
+        Model
+        & Door
+        & Shop
+        & Balcony
+        & Window
+        & Wall
+        & Sky
+        & Roof
+        & mIoU
+        & Acc
+        & mAcc \\
+        \midrule
+
+        PSPNet~\cite{zhao2017pspnet}
+        & 64.6 & 84.0 & 77.0 & 42.8
+        & 71.1 & 87.7 & 75.2
+        & 71.8 & 87.6 & 82.2 \\
+
+        Segmenter~\cite{strudel2021segmenter}
+        & 56.7 & 80.2 & 68.4 & 24.0
+        & 62.6 & 82.3 & 70.3
+        & 63.5 & 84.0 & 75.2 \\
+
+        SegFormer~\cite{xie2021segformer}
+        & 64.5 & 83.6 & 77.7 & 43.8
+        & 70.4 & 88.2 & \textbf{77.0}
+        & 72.2 & 87.5 & 81.8 \\
+
+        DeepFacade~\cite{liu2017deepfacade}
+        & 73.1 & 84.3 & 75.5 & 40.9
+        & 78.4 & 83.2 & 74.7
+        & 72.9 & 88.0 & 84.3 \\
+
+        SegNeXt~\cite{guo2022segnext}
+        & 64.7 & 83.5 & 76.8 & 39.5
+        & 70.0 & 86.9 & 76.0
+        & 71.1 & 87.5 & 80.9 \\
+
+        Distinctive Learning~\cite{zhong2025distinctive}
+        & 60.6 & 81.8 & 76.3 & 39.6
+        & 65.4 & 82.4 & 74.1
+        & 68.6 & 86.0 & 81.0 \\
+
+        FacMagNet~\cite{dai2021residential}
+        & 58.2 & 75.4 & 65.4 & 10.7
+        & 35.9 & 82.3 & 37.5
+        & 52.2 & 76.6 & 67.3 \\
+
+        ALKNet~\cite{ma2021pyramid}
+        & 63.4 & 82.4 & 74.2 & 36.9
+        & 62.1 & 78.1 & 72.4
+        & 67.1 & 86.0 & 78.0 \\
+
+        RTFP~\cite{wang2024improving}
+        & 74.5 & 85.0 & 76.1 & 47.2
+        & 73.2 & 83.8 & 74.4
+        & 73.5 & 88.1 & 83.1 \\
+
+        GLNet~\cite{zhu2026glnet}
+        & 47.0 & 77.3 & 63.2 & 26.8
+        & 63.2 & 83.1 & 71.0
+        & 61.6 & 81.6 & 74.2 \\
+
+        \midrule
+
+        \textbf{Ours}
+        & \textbf{87.6}
+        & \textbf{87.2}
+        & \textbf{83.5}
+        & \textbf{50.8}
+        & \textbf{78.5}
+        & \textbf{88.3}
+        & 75.0
+        & \textbf{78.7}
+        & \textbf{93.8}
+        & \textbf{88.1} \\
+
+        \bottomrule
+    \end{tabular}}
 \end{table}

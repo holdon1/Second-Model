@@ -1,19 +1,107 @@
 \begin{table}[htbp]
-\centering
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccccccccc}
-\toprule
-Model & building & molding & cornice & pillar & window & door & skill & blind & balcony & shop & deco & ACC & Class\_Avg \\
-\midrule
-PSPNet\cite{zhao2017pspnet} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-Segmenter\cite{strudel2021segmenter} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-DeepFacade\cite{liu2017deepfacade} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-FacMagNet\cite{dai2021residential} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-ALKNet\cite{ma2021pyramid} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-RTFP\cite{wang2024improving} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-GLNet\cite{zhu2026glnet} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-Ours &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-\bottomrule
-\end{tabular}}
+    \centering
+    \caption{CMP Facade 数据集上不同语义分割方法的定量对比结果（\%）。
+    各项指标的最优结果以粗体标出。}
+    \label{tab:cmp_results}
+    \scriptsize
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccccccccccc}
+        \toprule
+        Model
+        & Facade
+        & Molding
+        & Cornice
+        & Pillar
+        & Window
+        & Door
+        & Sill
+        & Blind
+        & Balcony
+        & Shop
+        & Deco
+        & mIoU
+        & Acc
+        & mAcc \\
+        \midrule
+
+        PSPNet~\cite{zhao2017pspnet}
+        & 73.8 & 57.6 & 60.7 & 42.6
+        & 76.5 & 42.9 & 56.2 & 57.8
+        & 65.0 & 59.1 & 35.6
+        & 57.1 & 80.6 & 75.6 \\
+
+        Segmenter~\cite{strudel2021segmenter}
+        & 70.2 & 55.7 & 53.8 & 21.0
+        & 69.5 & 35.9 & 45.9 & 46.0
+        & 58.7 & 58.7 & 28.4
+        & 49.3 & 77.0 & 68.8 \\
+
+        SegFormer~\cite{xie2021segformer}
+        & 73.5 & 57.6 & 60.3 & 39.6
+        & 77.2 & 43.0 & 55.5 & 57.2
+        & 62.4 & 59.9 & 34.7
+        & 56.4 & 80.4 & 75.0 \\
+
+        DeepFacade~\cite{liu2017deepfacade}
+        & 58.0 & 43.2 & 29.0 & 5.6
+        & 58.6 & 26.2 & 25.6 & 24.2
+        & 46.9 & 31.9 & 11.8
+        & 32.8 & 79.2 & 70.4 \\
+
+        SegNeXt~\cite{guo2022segnext}
+        & 73.2 & 58.5 & 61.5 & 37.2
+        & 76.8 & 43.1 & 55.9 & \textbf{58.0}
+        & 66.0 & \textbf{61.2} & 36.0
+        & 57.0 & 80.4 & 73.3 \\
+
+        Distinctive Learning~\cite{zhong2025distinctive}
+        & 73.2 & 56.5 & 60.6 & 37.4
+        & 76.7 & 43.7 & 54.1 & 52.9
+        & \textbf{67.4} & 58.3 & 34.3
+        & 55.9 & 80.0 & 74.0 \\
+
+        FacMagNet~\cite{dai2021residential}
+        & 54.8 & 42.1 & 43.1 & 8.2
+        & 64.6 & 27.9 & 36.4 & 31.6
+        & 44.3 & 37.9 & 6.8
+        & 36.2 & 67.5 & 48.9 \\
+
+        ALKNet~\cite{ma2021pyramid}
+        & 73.7 & \textbf{59.1} & 58.7 & 38.7
+        & 75.6 & 39.6 & 52.9 & 51.5
+        & 64.4 & 55.5 & 31.5
+        & 54.6 & 80.0 & 74.1 \\
+
+        RTFP~\cite{wang2024improving}
+        & 74.6 & 57.4 & 49.4 & 33.4
+        & 69.7 & \textbf{51.3} & 42.4 & 55.3
+        & 62.4 & 51.0 & 23.0
+        & 51.8 & 79.2 & 70.4 \\
+
+        GLNet~\cite{zhu2026glnet}
+        & \textbf{75.8} & 57.8 & 52.2 & 36.9
+        & 71.5 & 50.8 & 46.4 & 57.1
+        & 65.1 & 58.3 & 23.5
+        & 54.1 & 80.4 & 72.0 \\
+
+        \midrule
+
+        \textbf{Ours}
+        & 75.2
+        & 59.0
+        & \textbf{63.1}
+        & \textbf{42.8}
+        & \textbf{78.5}
+        & 46.2
+        & \textbf{57.7}
+        & \textbf{58.0}
+        & 66.1
+        & 59.1
+        & \textbf{36.5}
+        & \textbf{58.5}
+        & \textbf{81.8}
+        & \textbf{76.1} \\
+
+        \bottomrule
+    \end{tabular}}
 \end{table}
