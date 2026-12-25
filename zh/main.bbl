@@ -75,11 +75,8 @@ Y.~Fu, M.~Lou, and Y.~Yu, ``{SegMAN}: Omni-scale context modeling with state spa
 \bibitem{riemenschneider2014learning}
 H.~Riemenschneider, A.~B{\'o}dis-Szomor{\'u}, J.~Weissenberg, and L.~Van~Gool, ``Learning where to classify in multi-view semantic segmentation,'' in {\em Computer Vision -- ECCV 2014}, pp.~516--532, 2014.
 
-\bibitem{xu2025highresolution}
-S.~Xu, F.~Wu, J.~Cheng, and W.~Yang, ``High resolution building facade dataset for facade elements parsing,'' {\em Data in Brief}, vol.~62, p.~111950, 2025.
-
-\bibitem{xu2025hznudataset}
-S.~Xu, ``{Hznu Facade Dataset}.'' Mendeley Data, Version 1, 2025.
+\bibitem{Tylecek13}
+R.~Tyle{\v c}ek and R.~{\v S}{\'a}ra, ``Spatial pattern templates for recognition of objects with regular structure,'' in {\em Proc. GCPR}, (Saarbrucken, Germany), 2013.
 
 \bibitem{liu2017deepfacade}
 H.~Liu, J.~Zhang, J.~Zhu, and S.~C.~H. Hoi, ``{DeepFacade}: A deep learning approach to facade parsing,'' in {\em Proceedings of the Twenty-Sixth International Joint Conference on Artificial Intelligence}, pp.~2301--2307, 2017.

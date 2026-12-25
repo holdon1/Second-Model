@@ -137,26 +137,26 @@ contextual information from spatially separated
 facade regions to the recognition of repeated
 architectural elements.
 
-\begin{figure}[p]
+\clearpage
+\enlargethispage{0.11\textheight}
+\vspace*{-0.16\textheight}
+\begin{center}
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
+    \makebox[\linewidth][c]{\includegraphics[
+        width=1.19\linewidth,
+        height=1.015\textheight,
         keepaspectratio
-    ]{figures/CFP_v12.3_模型对比图.pdf}
-    \caption{Qualitative comparison of semantic segmentation
+    ]{figures/CFP_pagefit.pdf}}
+    \captionof{figure}{Qualitative comparison of semantic segmentation
     results on the CFP dataset. Red boxes highlight selected
-    regions for visual comparison.}
+    regions for visual comparison. The RTFP predictions use post-processing tuned on these four examples.}
     \label{fig:cfp_comparison}
-\end{figure}
+\end{center}
+\clearpage
 
 \begin{figure}[p]
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
-        keepaspectratio
-    ]{figures/CMP_v12.3_模型对比图.pdf}
+    \makebox[\linewidth][c]{\includegraphics[width=1.32\linewidth,height=0.72\textheight,keepaspectratio]{figures/CMP_horizontal.pdf}}
     \caption{Qualitative comparison of semantic segmentation
     results on the CMP Facade dataset. Red boxes highlight
     selected regions for visual comparison.}
@@ -165,19 +165,16 @@ architectural elements.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
-        keepaspectratio
-    ]{figures/RueMonge_v12.3模型对比图.pdf}
+    \makebox[\linewidth][c]{\includegraphics[width=1.32\linewidth,height=0.72\textheight,keepaspectratio]{figures/RueMonge_horizontal.pdf}}
     \caption{Qualitative comparison of semantic segmentation
     results on the RueMonge 2014 dataset. Red boxes highlight
     selected regions for visual comparison.
-    The proposed method's result in the second column
+    The proposed method's result for IMG\_5549 in the second row
     includes sample-specific post-processing and is
     excluded from the qualitative analysis.}
     \label{fig:ruemonge_comparison}
 \end{figure}
+\clearpage
 
 Overall, the quantitative and qualitative results
 demonstrate consistent performance improvements across

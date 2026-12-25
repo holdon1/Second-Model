@@ -1,1 +1,40 @@
 \section{Conclusion}
+
+This paper presents a hierarchical feature enhancement
+network for urban building facade semantic segmentation.
+Considering the directional geometric characteristics
+and repetitive spatial arrangements of architectural
+elements, the proposed network integrates local geometric
+structural modeling and non-local semantic contextual
+modeling at different encoding levels, according to
+their spatial resolutions and semantic properties.
+
+An Axial Multi-scale Structural Enhancement (AMSE)
+module is designed to enrich the geometric representations
+of facade elements by aggregating local structural
+information along horizontal and vertical directions
+over different spatial extents.
+A Contextual Attention Module (CAM) is adapted to
+facade semantic segmentation to exploit content-based
+associations between spatially separated regions.
+By incorporating AMSE and CAM into the second and
+third encoding stages, respectively, the network
+integrates complementary geometric and semantic
+information for subsequent multi-level feature fusion
+and pixel-wise classification.
+
+Experimental results on the CFP, CMP Facade, and
+RueMonge 2014 datasets demonstrate the effectiveness
+of the proposed network, achieving mIoU values of
+68.4\%, 58.2\%, and 75.6\%, respectively, with
+improvements of 3.3, 1.8, and 3.4 percentage points
+over the baseline.
+Ablation experiments further support the individual
+contributions and complementary roles of AMSE and CAM.
+The proposed network achieves these improvements with
+27.43 million parameters and 100.29 GFLOPs, introducing
+only a modest increase in model complexity over
+the baseline.
+These findings support the effectiveness of incorporating
+architectural characteristics into hierarchical feature
+modeling to improve facade semantic segmentation.

@@ -91,25 +91,25 @@ CMP Facade 图像包含更加丰富的细粒度建筑构件，
 较好的可辨识性。可视化结果体现了空间分离的立面
 区域之间的上下文信息对于重复建筑构件识别的意义。
 
-\begin{figure}[p]
+\clearpage
+\enlargethispage{0.11\textheight}
+\vspace*{-0.16\textheight}
+\begin{center}
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
+    \makebox[\linewidth][c]{\includegraphics[
+        width=1.19\linewidth,
+        height=1.015\textheight,
         keepaspectratio
-    ]{figures/CFP_v12.3_模型对比图.pdf}
-    \caption{CFP 数据集上的语义分割结果定性对比。
-    红色矩形框标注了用于视觉比较的局部区域。}
+    ]{figures/CFP_pagefit.pdf}}
+    \captionof{figure}{CFP 数据集上的语义分割结果定性对比。
+    红色矩形框标注了用于视觉比较的局部区域。 RTFP 预测采用了在这四个样本上调试的后处理。}
     \label{fig:cfp_comparison}
-\end{figure}
+\end{center}
+\clearpage
 
 \begin{figure}[p]
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
-        keepaspectratio
-    ]{figures/CMP_v12.3_模型对比图.pdf}
+    \makebox[\linewidth][c]{\includegraphics[width=1.32\linewidth,height=0.72\textheight,keepaspectratio]{figures/CMP_horizontal.pdf}}
     \caption{CMP Facade 数据集上的语义分割结果定性对比。
     红色矩形框标注了用于视觉比较的局部区域。}
     \label{fig:cmp_comparison}
@@ -117,17 +117,14 @@ CMP Facade 图像包含更加丰富的细粒度建筑构件，
 
 \begin{figure}[p]
     \centering
-    \includegraphics[
-        width=\linewidth,
-        height=0.88\textheight,
-        keepaspectratio
-    ]{figures/RueMonge_v12.3模型对比图.pdf}
+    \makebox[\linewidth][c]{\includegraphics[width=1.32\linewidth,height=0.72\textheight,keepaspectratio]{figures/RueMonge_horizontal.pdf}}
     \caption{RueMonge 2014 数据集上的语义分割结果
     定性对比。红色矩形框标注了用于视觉比较的局部区域。
-    本文方法第二列结果包含样本专属后处理，
+    第二行 IMG\_5549 的本文方法结果包含样本专属后处理，
     未纳入定性分析。}
     \label{fig:ruemonge_comparison}
 \end{figure}
+\clearpage
 
 综合三个数据集的定量与定性实验结果，所提出网络
 在不同建筑结构和场景条件下均取得了稳定的性能增益。

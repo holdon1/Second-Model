@@ -50,75 +50,127 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}整体框架}{7}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:overall_architecture}{{3.1}{7}{整体框架}{subsection.3.1}{}}
 \newlabel{eq:hierarchical_features}{{1}{7}{整体框架}{equation.1}{}}
-\citation{xie2021segformer}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 本文提出的建筑立面语义分割网络整体架构。 MiT-B2 编码器提取四个层级的特征，AMSE 增强第二阶段 特征，CAM 通过特征块关联与上下文建模重建第三阶段特征。 MLP 解码器对齐并融合多层级特征，生成语义分割图。}}{8}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:overall_architecture}{{1}{8}{本文提出的建筑立面语义分割网络整体架构。 MiT-B2 编码器提取四个层级的特征，AMSE 增强第二阶段 特征，CAM 通过特征块关联与上下文建模重建第三阶段特征。 MLP 解码器对齐并融合多层级特征，生成语义分割图。}{figure.caption.1}{}}
 \newlabel{eq:feature_enhancement}{{2}{8}{整体框架}{equation.2}{}}
-\newlabel{eq:feature_alignment}{{3}{8}{整体框架}{equation.3}{}}
-\newlabel{eq:segmentation_prediction}{{4}{8}{整体框架}{equation.4}{}}
+\citation{xie2021segformer}
 \citation{liu2020deepfacade}
 \citation{zhu2026glnet}
 \citation{zhong2026facade}
+\newlabel{eq:feature_alignment}{{3}{9}{整体框架}{equation.3}{}}
+\newlabel{eq:segmentation_prediction}{{4}{9}{整体框架}{equation.4}{}}
 \newlabel{eq:segmentation_map}{{5}{9}{整体框架}{equation.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}轴向多尺度结构增强模块}{9}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:amse}{{3.2}{9}{轴向多尺度结构增强模块}{subsection.3.2}{}}
-\newlabel{eq:amse_input}{{6}{9}{轴向多尺度结构增强模块}{equation.6}{}}
-\newlabel{eq:amse_horizontal}{{7}{10}{轴向多尺度结构增强模块}{equation.7}{}}
-\newlabel{eq:amse_vertical}{{8}{10}{轴向多尺度结构增强模块}{equation.8}{}}
-\newlabel{eq:amse_span}{{9}{10}{轴向多尺度结构增强模块}{equation.9}{}}
-\newlabel{eq:amse_concat}{{10}{10}{轴向多尺度结构增强模块}{equation.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces AMSE 模块结构。四个各向异性深度卷积分支分别在 两种采样尺度下聚合水平与垂直方向特征，随后沿通道维度 拼接，并投影至 $C$ 个通道，经批归一化后与输入特征 进行残差相加。}}{10}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:amse_architecture}{{2}{10}{AMSE 模块结构。四个各向异性深度卷积分支分别在 两种采样尺度下聚合水平与垂直方向特征，随后沿通道维度 拼接，并投影至 $C$ 个通道，经批归一化后与输入特征 进行残差相加。}{figure.caption.2}{}}
+\newlabel{eq:amse_input}{{6}{10}{轴向多尺度结构增强模块}{equation.6}{}}
+\newlabel{eq:amse_horizontal}{{7}{11}{轴向多尺度结构增强模块}{equation.7}{}}
+\newlabel{eq:amse_vertical}{{8}{11}{轴向多尺度结构增强模块}{equation.8}{}}
+\newlabel{eq:amse_span}{{9}{11}{轴向多尺度结构增强模块}{equation.9}{}}
+\newlabel{eq:amse_concat}{{10}{11}{轴向多尺度结构增强模块}{equation.10}{}}
 \citation{zhong2025distinctive}
 \citation{tao2022element}
 \citation{yu2018generative}
-\newlabel{eq:amse_output}{{11}{11}{轴向多尺度结构增强模块}{equation.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}上下文注意力模块}{11}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:cam}{{3.3}{11}{上下文注意力模块}{subsection.3.3}{}}
-\newlabel{eq:cam_input}{{12}{11}{上下文注意力模块}{equation.12}{}}
-\newlabel{eq:cam_downsample}{{13}{12}{上下文注意力模块}{equation.13}{}}
-\newlabel{eq:cam_matching_patch}{{14}{12}{上下文注意力模块}{equation.14}{}}
-\newlabel{eq:cam_reconstruction_patch}{{15}{12}{上下文注意力模块}{equation.15}{}}
-\newlabel{eq:cam_similarity}{{16}{12}{上下文注意力模块}{equation.16}{}}
-\newlabel{eq:cam_diagonal_aggregation}{{17}{13}{上下文注意力模块}{equation.17}{}}
-\newlabel{eq:cam_affinity_fusion}{{18}{13}{上下文注意力模块}{equation.18}{}}
+\newlabel{eq:amse_output}{{11}{12}{轴向多尺度结构增强模块}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}上下文注意力模块}{12}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:cam}{{3.3}{12}{上下文注意力模块}{subsection.3.3}{}}
+\newlabel{eq:cam_input}{{12}{12}{上下文注意力模块}{equation.12}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces CAM 模块结构及关键操作。 （a）匹配分支与重建分支； （b）全局特征块关联、关联传播，以及利用重建特征块集合 进行的加权上下文重建。}}{13}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:cam_architecture}{{3}{13}{CAM 模块结构及关键操作。 （a）匹配分支与重建分支； （b）全局特征块关联、关联传播，以及利用重建特征块集合 进行的加权上下文重建。}{figure.caption.3}{}}
+\newlabel{eq:cam_downsample}{{13}{14}{上下文注意力模块}{equation.13}{}}
+\newlabel{eq:cam_matching_patch}{{14}{14}{上下文注意力模块}{equation.14}{}}
+\newlabel{eq:cam_reconstruction_patch}{{15}{14}{上下文注意力模块}{equation.15}{}}
+\newlabel{eq:cam_similarity}{{16}{14}{上下文注意力模块}{equation.16}{}}
+\newlabel{eq:cam_diagonal_aggregation}{{17}{15}{上下文注意力模块}{equation.17}{}}
+\newlabel{eq:cam_affinity_fusion}{{18}{15}{上下文注意力模块}{equation.18}{}}
+\newlabel{eq:cam_attention}{{19}{16}{上下文注意力模块}{equation.19}{}}
+\newlabel{eq:cam_reconstruction}{{20}{16}{上下文注意力模块}{equation.20}{}}
+\newlabel{eq:cam_output}{{21}{16}{上下文注意力模块}{equation.21}{}}
 \citation{riemenschneider2014learning}
-\newlabel{eq:cam_attention}{{19}{14}{上下文注意力模块}{equation.19}{}}
-\newlabel{eq:cam_reconstruction}{{20}{14}{上下文注意力模块}{equation.20}{}}
-\newlabel{eq:cam_output}{{21}{14}{上下文注意力模块}{equation.21}{}}
 \citation{wang2024improving}
-\citation{xu2025highresolution}
-\citation{xu2025hznudataset}
-\@writefile{toc}{\contentsline {section}{\numberline {4}实验}{15}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}数据集}{15}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}实验设置和评估指标}{15}{subsection.4.2}\protected@file@percent }
+\citation{Tylecek13}
+\citation{riemenschneider2014learning}
+\citation{wang2024improving}
+\citation{Tylecek13}
+\@writefile{toc}{\contentsline {section}{\numberline {4}实验}{17}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}数据集}{17}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 三个建筑立面解析数据集的统计信息}}{17}{table.caption.4}\protected@file@percent }
+\newlabel{tab:dataset_statistics}{{1}{17}{三个建筑立面解析数据集的统计信息}{table.caption.4}{}}
+\citation{xie2021segformer}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}实验设置与评价指标}{18}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:iou}{{22}{19}{实验设置与评价指标}{equation.22}{}}
+\newlabel{eq:miou}{{23}{19}{实验设置与评价指标}{equation.23}{}}
+\newlabel{eq:pixel_accuracy}{{24}{19}{实验设置与评价指标}{equation.24}{}}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的定量比较}{16}{subsection.4.3}\protected@file@percent }
+\newlabel{eq:mean_class_accuracy}{{25}{20}{实验设置与评价指标}{equation.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}与现有方法的比较}{20}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:comparison}{{4.3}{20}{与现有方法的比较}{subsection.4.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces CFP 数据集上不同语义分割方法的定量对比结果（\%）。 各项指标的最优结果以粗体标出。}}{20}{table.caption.5}\protected@file@percent }
+\newlabel{tab:cfp_results}{{2}{20}{CFP 数据集上不同语义分割方法的定量对比结果（\%）。 各项指标的最优结果以粗体标出。}{table.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces CMP Facade 数据集上不同语义分割方法的定量对比结果（\%）。 各项指标的最优结果以粗体标出。}}{21}{table.caption.6}\protected@file@percent }
+\newlabel{tab:cmp_results}{{3}{21}{CMP Facade 数据集上不同语义分割方法的定量对比结果（\%）。 各项指标的最优结果以粗体标出。}{table.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces RueMonge 2014 数据集上不同语义分割方法的定量对比 结果（\%）。各项指标的最优结果以粗体标出。}}{21}{table.caption.7}\protected@file@percent }
+\newlabel{tab:ruemonge_results}{{4}{21}{RueMonge 2014 数据集上不同语义分割方法的定量对比 结果（\%）。各项指标的最优结果以粗体标出。}{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces CFP 数据集上的语义分割结果定性对比。 红色矩形框标注了用于视觉比较的局部区域。 RTFP 预测采用了在这四个样本上调试的后处理。}}{24}{figure.4}\protected@file@percent }
+\newlabel{fig:cfp_comparison}{{4}{24}{CFP 数据集上的语义分割结果定性对比。 红色矩形框标注了用于视觉比较的局部区域。 RTFP 预测采用了在这四个样本上调试的后处理。}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces CMP Facade 数据集上的语义分割结果定性对比。 红色矩形框标注了用于视觉比较的局部区域。}}{25}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:cmp_comparison}{{5}{25}{CMP Facade 数据集上的语义分割结果定性对比。 红色矩形框标注了用于视觉比较的局部区域。}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces RueMonge 2014 数据集上的语义分割结果 定性对比。红色矩形框标注了用于视觉比较的局部区域。 第二行 IMG\_5549 的本文方法结果包含样本专属后处理， 未纳入定性分析。}}{26}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:ruemonge_comparison}{{6}{26}{RueMonge 2014 数据集上的语义分割结果 定性对比。红色矩形框标注了用于视觉比较的局部区域。 第二行 IMG\_5549 的本文方法结果包含样本专属后处理， 未纳入定性分析。}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}消融实验}{28}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:ablation}{{4.4}{28}{消融实验}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces AMSE 和 CAM 在三个建筑立面数据集上的 消融实验结果，评价指标为 mIoU（\%）。}}{28}{table.caption.10}\protected@file@percent }
+\newlabel{tab:module_ablation}{{5}{28}{AMSE 和 CAM 在三个建筑立面数据集上的 消融实验结果，评价指标为 mIoU（\%）。}{table.caption.10}{}}
+\citation{zhao2017pspnet}
+\citation{strudel2021segmenter}
+\citation{xie2021segformer}
+\citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
+\citation{ma2021pyramid}
+\citation{wang2024improving}
+\citation{zhu2026glnet}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模型复杂度与推理效率}{29}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:complexity_efficiency}{{4.5}{29}{模型复杂度与推理效率}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces CFP 数据集上不同方法的模型复杂度、推理效率 及分割性能对比。各项指标的最优结果以粗体标出。}}{29}{table.caption.11}\protected@file@percent }
+\newlabel{tab:complexity_efficiency}{{6}{29}{CFP 数据集上不同方法的模型复杂度、推理效率 及分割性能对比。各项指标的最优结果以粗体标出。}{table.caption.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{30}{section.5}\protected@file@percent }
 \bibstyle{ieeetr}
 \bibdata{references}
 \bibcite{wang2024improving}{1}
 \bibcite{zhu2026glnet}{2}
 \bibcite{long2015fully}{3}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}分割结果定性比较}{17}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}模块消融实验}{17}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}模型复杂度与推理效率}{17}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}结论}{17}{section.5}\protected@file@percent }
 \bibcite{xie2021segformer}{4}
 \bibcite{liu2020deepfacade}{5}
 \bibcite{zhang2024occfacade}{6}
@@ -141,7 +193,6 @@
 \bibcite{yuan2020object}{23}
 \bibcite{fu2025segman}{24}
 \bibcite{riemenschneider2014learning}{25}
-\bibcite{xu2025highresolution}{26}
-\bibcite{xu2025hznudataset}{27}
-\bibcite{liu2017deepfacade}{28}
-\gdef \@abspage@last{21}
+\bibcite{Tylecek13}{26}
+\bibcite{liu2017deepfacade}{27}
+\gdef \@abspage@last{34}

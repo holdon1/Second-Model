@@ -49,77 +49,129 @@
 \@writefile{toc}{\contentsline {section}{\numberline {3}Method}{10}{section.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overall Framework}{10}{subsection.3.1}\protected@file@percent }
 \newlabel{sec:overall_architecture}{{3.1}{10}{Overall Framework}{subsection.3.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overall architecture of the proposed facade semantic segmentation network. The MiT-B2 encoder extracts four hierarchical feature maps. AMSE enhances the second-stage features, and CAM reconstructs the third-stage features through patch association and contextual modeling. The MLP decoder aligns and fuses the multi-level features to produce the segmentation map.}}{11}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:overall_architecture}{{1}{11}{Overall architecture of the proposed facade semantic segmentation network. The MiT-B2 encoder extracts four hierarchical feature maps. AMSE enhances the second-stage features, and CAM reconstructs the third-stage features through patch association and contextual modeling. The MLP decoder aligns and fuses the multi-level features to produce the segmentation map}{figure.caption.1}{}}
 \newlabel{eq:hierarchical_features}{{1}{11}{Overall Framework}{equation.1}{}}
-\newlabel{eq:feature_enhancement}{{2}{11}{Overall Framework}{equation.2}{}}
 \citation{xie2021segformer}
+\newlabel{eq:feature_enhancement}{{2}{12}{Overall Framework}{equation.2}{}}
+\newlabel{eq:feature_alignment}{{3}{12}{Overall Framework}{equation.3}{}}
 \citation{liu2020deepfacade}
 \citation{zhu2026glnet}
 \citation{zhong2026facade}
-\newlabel{eq:feature_alignment}{{3}{12}{Overall Framework}{equation.3}{}}
-\newlabel{eq:segmentation_prediction}{{4}{12}{Overall Framework}{equation.4}{}}
-\newlabel{eq:segmentation_map}{{5}{12}{Overall Framework}{equation.5}{}}
+\newlabel{eq:segmentation_prediction}{{4}{13}{Overall Framework}{equation.4}{}}
+\newlabel{eq:segmentation_map}{{5}{13}{Overall Framework}{equation.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Axial Multi-scale Structural Enhancement Module}{13}{subsection.3.2}\protected@file@percent }
 \newlabel{sec:amse}{{3.2}{13}{Axial Multi-scale Structural Enhancement Module}{subsection.3.2}{}}
-\newlabel{eq:amse_input}{{6}{13}{Axial Multi-scale Structural Enhancement Module}{equation.6}{}}
-\newlabel{eq:amse_horizontal}{{7}{14}{Axial Multi-scale Structural Enhancement Module}{equation.7}{}}
-\newlabel{eq:amse_vertical}{{8}{14}{Axial Multi-scale Structural Enhancement Module}{equation.8}{}}
-\newlabel{eq:amse_span}{{9}{14}{Axial Multi-scale Structural Enhancement Module}{equation.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Architecture of AMSE. Four anisotropic depthwise convolution branches aggregate horizontal and vertical features at two sampling scales. Their outputs are concatenated and projected to $C$ channels, followed by batch normalization and residual addition.}}{14}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:amse_architecture}{{2}{14}{Architecture of AMSE. Four anisotropic depthwise convolution branches aggregate horizontal and vertical features at two sampling scales. Their outputs are concatenated and projected to $C$ channels, followed by batch normalization and residual addition}{figure.caption.2}{}}
+\newlabel{eq:amse_input}{{6}{14}{Axial Multi-scale Structural Enhancement Module}{equation.6}{}}
+\newlabel{eq:amse_horizontal}{{7}{15}{Axial Multi-scale Structural Enhancement Module}{equation.7}{}}
+\newlabel{eq:amse_vertical}{{8}{15}{Axial Multi-scale Structural Enhancement Module}{equation.8}{}}
+\newlabel{eq:amse_span}{{9}{15}{Axial Multi-scale Structural Enhancement Module}{equation.9}{}}
 \citation{zhong2025distinctive}
 \citation{tao2022element}
 \citation{yu2018generative}
-\newlabel{eq:amse_concat}{{10}{15}{Axial Multi-scale Structural Enhancement Module}{equation.10}{}}
-\newlabel{eq:amse_output}{{11}{15}{Axial Multi-scale Structural Enhancement Module}{equation.11}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Contextual Attention Module}{15}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:cam}{{3.3}{15}{Contextual Attention Module}{subsection.3.3}{}}
-\newlabel{eq:cam_input}{{12}{16}{Contextual Attention Module}{equation.12}{}}
-\newlabel{eq:cam_downsample}{{13}{16}{Contextual Attention Module}{equation.13}{}}
-\newlabel{eq:cam_matching_patch}{{14}{17}{Contextual Attention Module}{equation.14}{}}
-\newlabel{eq:cam_reconstruction_patch}{{15}{17}{Contextual Attention Module}{equation.15}{}}
-\newlabel{eq:cam_similarity}{{16}{17}{Contextual Attention Module}{equation.16}{}}
-\newlabel{eq:cam_diagonal_aggregation}{{17}{18}{Contextual Attention Module}{equation.17}{}}
-\newlabel{eq:cam_affinity_fusion}{{18}{18}{Contextual Attention Module}{equation.18}{}}
-\newlabel{eq:cam_attention}{{19}{19}{Contextual Attention Module}{equation.19}{}}
-\newlabel{eq:cam_reconstruction}{{20}{19}{Contextual Attention Module}{equation.20}{}}
+\newlabel{eq:amse_concat}{{10}{16}{Axial Multi-scale Structural Enhancement Module}{equation.10}{}}
+\newlabel{eq:amse_output}{{11}{16}{Axial Multi-scale Structural Enhancement Module}{equation.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Contextual Attention Module}{16}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:cam}{{3.3}{16}{Contextual Attention Module}{subsection.3.3}{}}
+\newlabel{eq:cam_input}{{12}{17}{Contextual Attention Module}{equation.12}{}}
+\newlabel{eq:cam_downsample}{{13}{17}{Contextual Attention Module}{equation.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Architecture and key operations of CAM. (a) Matching and reconstruction branches. (b) Global patch association, affinity propagation, and weighted contextual reconstruction using the reconstruction patch bank.}}{18}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:cam_architecture}{{3}{18}{Architecture and key operations of CAM. (a) Matching and reconstruction branches. (b) Global patch association, affinity propagation, and weighted contextual reconstruction using the reconstruction patch bank}{figure.caption.3}{}}
+\newlabel{eq:cam_matching_patch}{{14}{19}{Contextual Attention Module}{equation.14}{}}
+\newlabel{eq:cam_reconstruction_patch}{{15}{19}{Contextual Attention Module}{equation.15}{}}
+\newlabel{eq:cam_similarity}{{16}{19}{Contextual Attention Module}{equation.16}{}}
+\newlabel{eq:cam_diagonal_aggregation}{{17}{20}{Contextual Attention Module}{equation.17}{}}
+\newlabel{eq:cam_affinity_fusion}{{18}{20}{Contextual Attention Module}{equation.18}{}}
+\newlabel{eq:cam_attention}{{19}{21}{Contextual Attention Module}{equation.19}{}}
+\newlabel{eq:cam_reconstruction}{{20}{21}{Contextual Attention Module}{equation.20}{}}
 \citation{riemenschneider2014learning}
 \citation{wang2024improving}
-\newlabel{eq:cam_output}{{21}{20}{Contextual Attention Module}{equation.21}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{20}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets}{20}{subsection.4.1}\protected@file@percent }
-\citation{xu2025highresolution}
-\citation{xu2025hznudataset}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Settings and Evaluation Metrics}{21}{subsection.4.2}\protected@file@percent }
+\citation{Tylecek13}
+\citation{riemenschneider2014learning}
+\newlabel{eq:cam_output}{{21}{22}{Contextual Attention Module}{equation.21}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{22}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Datasets}{22}{subsection.4.1}\protected@file@percent }
+\citation{wang2024improving}
+\citation{Tylecek13}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Statistics of the three facade parsing datasets.}}{23}{table.caption.4}\protected@file@percent }
+\newlabel{tab:dataset_statistics}{{1}{23}{Statistics of the three facade parsing datasets}{table.caption.4}{}}
+\citation{xie2021segformer}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Settings and Evaluation Metrics}{24}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:iou}{{22}{25}{Experimental Settings and Evaluation Metrics}{equation.22}{}}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
 \citation{zhao2017pspnet}
 \citation{strudel2021segmenter}
+\citation{xie2021segformer}
 \citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
 \citation{dai2021residential}
 \citation{ma2021pyramid}
 \citation{wang2024improving}
 \citation{zhu2026glnet}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quantitative Comparison with Existing Methods}{22}{subsection.4.3}\protected@file@percent }
+\newlabel{eq:miou}{{23}{26}{Experimental Settings and Evaluation Metrics}{equation.23}{}}
+\newlabel{eq:pixel_accuracy}{{24}{26}{Experimental Settings and Evaluation Metrics}{equation.24}{}}
+\newlabel{eq:mean_class_accuracy}{{25}{26}{Experimental Settings and Evaluation Metrics}{equation.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Comparison with Existing Methods}{26}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:comparison}{{4.3}{26}{Comparison with Existing Methods}{subsection.4.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Quantitative comparison of semantic segmentation performance on the CFP dataset (\%). The best results are highlighted in bold.}}{27}{table.caption.5}\protected@file@percent }
+\newlabel{tab:cfp_results}{{2}{27}{Quantitative comparison of semantic segmentation performance on the CFP dataset (\%). The best results are highlighted in bold}{table.caption.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Quantitative comparison of semantic segmentation performance on the CMP Facade dataset (\%). The best results are highlighted in bold.}}{27}{table.caption.6}\protected@file@percent }
+\newlabel{tab:cmp_results}{{3}{27}{Quantitative comparison of semantic segmentation performance on the CMP Facade dataset (\%). The best results are highlighted in bold}{table.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Quantitative comparison of semantic segmentation performance on the RueMonge 2014 dataset (\%). The best results are highlighted in bold.}}{27}{table.caption.7}\protected@file@percent }
+\newlabel{tab:ruemonge_results}{{4}{27}{Quantitative comparison of semantic segmentation performance on the RueMonge 2014 dataset (\%). The best results are highlighted in bold}{table.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Qualitative comparison of semantic segmentation results on the CFP dataset. Red boxes highlight selected regions for visual comparison. The RTFP predictions use post-processing tuned on these four examples.}}{32}{figure.4}\protected@file@percent }
+\newlabel{fig:cfp_comparison}{{4}{32}{Qualitative comparison of semantic segmentation results on the CFP dataset. Red boxes highlight selected regions for visual comparison. The RTFP predictions use post-processing tuned on these four examples}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Qualitative comparison of semantic segmentation results on the CMP Facade dataset. Red boxes highlight selected regions for visual comparison.}}{33}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:cmp_comparison}{{5}{33}{Qualitative comparison of semantic segmentation results on the CMP Facade dataset. Red boxes highlight selected regions for visual comparison}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Qualitative comparison of semantic segmentation results on the RueMonge 2014 dataset. Red boxes highlight selected regions for visual comparison. The proposed method's result for IMG\_5549 in the second row includes sample-specific post-processing and is excluded from the qualitative analysis.}}{34}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:ruemonge_comparison}{{6}{34}{Qualitative comparison of semantic segmentation results on the RueMonge 2014 dataset. Red boxes highlight selected regions for visual comparison. The proposed method's result for IMG\_5549 in the second row includes sample-specific post-processing and is excluded from the qualitative analysis}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Ablation Study}{36}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:ablation}{{4.4}{36}{Ablation Study}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Ablation study of AMSE and CAM on the three facade datasets. All results are reported in mIoU (\%).}}{36}{table.caption.10}\protected@file@percent }
+\newlabel{tab:module_ablation}{{5}{36}{Ablation study of AMSE and CAM on the three facade datasets. All results are reported in mIoU (\%)}{table.caption.10}{}}
+\citation{zhao2017pspnet}
+\citation{strudel2021segmenter}
+\citation{xie2021segformer}
+\citation{liu2017deepfacade}
+\citation{guo2022segnext}
+\citation{zhong2025distinctive}
+\citation{ma2021pyramid}
+\citation{wang2024improving}
+\citation{zhu2026glnet}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Model Complexity and Inference Efficiency}{37}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:complexity_efficiency}{{4.5}{37}{Model Complexity and Inference Efficiency}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Comparison of model complexity, inference efficiency, and segmentation performance on the CFP dataset. The best results are highlighted in bold.}}{38}{table.caption.11}\protected@file@percent }
+\newlabel{tab:complexity_efficiency}{{6}{38}{Comparison of model complexity, inference efficiency, and segmentation performance on the CFP dataset. The best results are highlighted in bold}{table.caption.11}{}}
 \bibstyle{ieeetr}
 \bibdata{references}
 \bibcite{wang2024improving}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{39}{section.5}\protected@file@percent }
 \bibcite{zhu2026glnet}{2}
 \bibcite{long2015fully}{3}
 \bibcite{xie2021segformer}{4}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Qualitative Comparison of Segmentation Results}{23}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Module Ablation Study}{23}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Model Complexity and Inference Efficiency}{23}{subsection.4.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{23}{section.5}\protected@file@percent }
 \bibcite{liu2020deepfacade}{5}
 \bibcite{zhang2024occfacade}{6}
 \bibcite{zhong2026facade}{7}
@@ -141,7 +193,6 @@
 \bibcite{yuan2020object}{23}
 \bibcite{fu2025segman}{24}
 \bibcite{riemenschneider2014learning}{25}
-\bibcite{xu2025highresolution}{26}
-\bibcite{xu2025hznudataset}{27}
-\bibcite{liu2017deepfacade}{28}
-\gdef \@abspage@last{27}
+\bibcite{Tylecek13}{26}
+\bibcite{liu2017deepfacade}{27}
+\gdef \@abspage@last{43}
