@@ -1,2 +1,53 @@
 \subsection{Model Complexity and Inference Efficiency}
+\label{sec:complexity_efficiency}
+
+To investigate the computational cost of the proposed
+network, we compare its model complexity and inference
+efficiency with those of existing facade segmentation
+methods. The number of parameters (Params), floating-point
+operations (FLOPs), and frames per second (FPS) are employed
+as evaluation metrics.
+The computational cost is measured using a single RGB
+input of $640\times640$ pixels with the output configuration
+of the CFP dataset.
+Table~\ref{tab:complexity_efficiency} presents the profiling
+results together with the corresponding segmentation
+performance on CFP.
+
 \input{tables/table_complexity_efficiency.tex}
+
+The proposed network contains 27.43M parameters and
+requires 100.29G FLOPs.
+Compared with SegFormer-B2, the incorporation of AMSE
+and CAM increases the number of parameters and
+computational cost by only 0.28\% and 1.80\%,
+respectively, while improving the mIoU by 3.3, 1.8,
+and 3.4 percentage points on the CFP, CMP Facade,
+and RueMonge 2014 datasets.
+The limited computational overhead is consistent with
+the architectural design of the two modules.
+AMSE employs anisotropic depthwise convolutions to
+aggregate local structural features at multiple spatial
+scales, and CAM performs global patch matching at a
+reduced spatial resolution before reconstructing
+contextual features.
+These operations enrich the hierarchical feature
+representations with limited additional computational
+cost.
+
+Compared with existing facade parsing methods, the
+proposed network requires substantially fewer parameters
+and FLOPs than DeepFacade, RTFP, and GLNet.
+In particular, it reduces the parameter count and FLOPs
+of RTFP by 70.85\% and 50.07\%, respectively.
+The proposed network also achieves a measured inference
+speed of 57.61 FPS, which is comparable to those of
+SegNeXt and Distinctive Learning.
+Although SegNeXt requires fewer FLOPs, the proposed
+network achieves a 4.5 percentage point improvement
+in mIoU on CFP.
+Overall, the experimental results demonstrate a favorable
+balance between segmentation accuracy and computational
+cost, supporting the integration of local geometric
+representation and non-local semantic context modeling
+within a hierarchical facade segmentation network.

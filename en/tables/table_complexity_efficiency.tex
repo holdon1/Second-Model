@@ -1,22 +1,57 @@
-\begin{table}[H]
-\centering
-\caption{Comparison of model complexity, inference efficiency, and segmentation performance.}
-\label{tab:complexity_efficiency}
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\linewidth}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
-\toprule
-Method & \shortstack{Params\\(M)} & \shortstack{FLOPs\\(G)} & \shortstack{GPU\\Memory} & FPS & \shortstack{mIoU\\(\%)} \\
-\midrule
-SegFormer-B2 & --- & --- & --- & --- & --- \\
-SegNeXt & --- & --- & --- & --- & --- \\
-SegMAN & --- & --- & --- & --- & --- \\
-RTFP & --- & --- & --- & --- & --- \\
-GLNet & --- & --- & --- & --- & --- \\
-Baseline + AMSE & --- & --- & --- & --- & --- \\
-Baseline + CAM & --- & --- & --- & --- & --- \\
-Ours & --- & --- & --- & --- & --- \\
-\bottomrule
-\end{tabularx}
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of model complexity, inference efficiency,
+    and segmentation performance on the CFP dataset.
+    The best results are highlighted in bold.}
+    \label{tab:complexity_efficiency}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}
+        {@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+        \toprule
+        Method
+        & \shortstack{Params\\(M)}
+        & \shortstack{FLOPs\\(G)}
+        & FPS
+        & \shortstack{mIoU\\(\%)} \\
+        \midrule
+
+        PSPNet~\cite{zhao2017pspnet}
+        & 65.59 & 398.70 & 26.49 & 61.3 \\
+
+        Segmenter~\cite{strudel2021segmenter}
+        & 94.10 & 200.86 & 48.45 & 64.5 \\
+
+        SegFormer-B2~\cite{xie2021segformer}
+        & 27.35 & 98.52 & 16.90 & 65.1 \\
+
+        DeepFacade~\cite{liu2017deepfacade}
+        & 134.34 & 268.86 & 41.12 & 58.1 \\
+
+        SegNeXt~\cite{guo2022segnext}
+        & 27.56 & \textbf{53.86} & 55.08 & 63.9 \\
+
+        Distinctive Learning~\cite{zhong2025distinctive}
+        & \textbf{26.22} & 173.46 & 56.05 & 60.4 \\
+
+        ALKNet~\cite{ma2021pyramid}
+        & 42.26 & 210.77 & 46.94 & 55.2 \\
+
+        RTFP~\cite{wang2024improving}
+        & 94.11 & 200.86 & 49.89 & 61.7 \\
+
+        GLNet~\cite{zhu2026glnet}
+        & 109.98 & 248.62 & 37.62 & 64.2 \\
+
+        \midrule
+
+        \textbf{Ours}
+        & 27.43
+        & 100.29
+        & \textbf{57.61}
+        & \textbf{68.4} \\
+
+        \bottomrule
+    \end{tabularx}
 \end{table}
