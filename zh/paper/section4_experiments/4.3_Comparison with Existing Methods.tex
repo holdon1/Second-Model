@@ -1,0 +1,139 @@
+\subsection{与现有方法的比较}
+\label{sec:comparison}
+
+为评价所提出网络的分割性能，本文在 CFP、CMP Facade
+和 RueMonge 2014 三个数据集上，与十种现有语义分割
+方法开展对比实验。对比方法包括通用语义分割网络和
+针对建筑立面解析任务设计的分割方法。
+表~\ref{tab:cfp_results}、\ref{tab:cmp_results}
+和~\ref{tab:ruemonge_results} 分别给出了三个数据集上
+各类别 IoU、mIoU、Acc 和 mAcc 的定量对比结果。
+
+\input{tables/table_cfp_results.tex}
+\input{tables/table_cmp_results.tex}
+\input{tables/table_ruemonge_results.tex}
+
+在 CFP 数据集上，所提出网络的 mIoU 和 mAcc 分别
+达到 68.4\% 和 83.9\%，两项指标均优于其他对比方法。
+相较于 SegFormer，模型的 mIoU 和 mAcc 分别提升了
+3.3 和 5.8 个百分点，同时保持 90.0\% 的 Acc。
+在参与评价的九个语义类别中，本文方法在七个类别上
+取得最优 IoU。具体而言，建筑和窗户类别的 IoU 分别
+由 86.2\% 和 67.3\% 提升至 88.7\% 和 69.0\%。
+此外，行人、车辆和标志等场景相关类别的分割性能
+也有所提升。实验结果表明，所提出网络在改善建筑
+构件识别性能的同时，能够保持对复杂城市街景中
+周围物体的有效分割。
+
+在 CMP Facade 数据集上，所提出网络的 mIoU、Acc
+和 mAcc 分别达到 58.2\%、82.8\% 和 76.0\%，
+三项整体评价指标均取得最优结果。其中，mIoU 分别
+较 SegFormer 和 PSPNet 提升了 1.8 和 1.1 个百分点。
+在参与评价的十一个语义类别中，有七个类别取得
+最优 IoU。线脚、檐口、柱体和窗台等类别的性能提升
+与细粒度建筑结构表达密切相关。相较于 SegFormer，
+檐口和柱体类别的 IoU 分别提升了 1.6 和 3.3 个百分点。
+这类构件具有明显的方向性特征，通常分布于狭窄或
+沿特定方向延伸的空间区域，其准确分割依赖于有效的
+局部结构表达。上述结果与本文在层级编码特征中
+引入轴向多尺度特征聚合的设计动机相契合。
+
+在 RueMonge 2014 数据集上，所提出网络的 mIoU
+达到 75.6\%，分别较 SegFormer 和 RTFP 提升了
+3.4 和 2.1 个百分点。Acc 和 mAcc 分别达到
+90.8\% 和 85.1\%，三项整体评价指标均优于其他
+对比方法。在七个语义类别中，本文方法在门、商铺、
+阳台、窗户和墙体五个类别上取得最优 IoU。
+相较于 SegFormer，门、窗户和墙体类别的 IoU
+分别提升了 20.1、4.0 和 8.1 个百分点。
+这些建筑类别的性能提升与重复空间排列条件下的
+立面构件识别密切相关。与此同时，天空和屋顶类别
+的 IoU 相对较低，表明本文方法的性能增益主要集中
+于建筑构件，并未在所有类别上均匀分布。
+
+\clearpage
+
+图~\ref{fig:cfp_comparison}、
+\ref{fig:cmp_comparison} 和 \ref{fig:ruemonge_comparison}
+给出了本文方法与代表性现有方法的定性对比结果。
+每个数据集选取四张代表性图像，用于展示不同建筑
+结构与图像采集条件下的语义分割表现。
+
+如图~\ref{fig:cfp_comparison} 所示，所选取的 CFP
+图像包含密集分布的窗户、多建筑场景、透视变化以及
+前景遮挡等情况。在第一组样本中，部分对比方法在
+密集排列的窗户和相邻立面区域产生不规则或不完整的
+预测结果。本文方法较好地保持了相邻窗户之间的分隔
+关系及建筑立面的结构组织。在第二组样本中，相较于
+SegFormer 和 SegNeXt，本文方法能够更加清晰地
+区分底层入口与周围立面区域。这些定性结果与类别
+IoU 的提升相互印证，展示了复杂街景条件下的建筑
+立面结构表达能力。
+
+图~\ref{fig:cmp_comparison} 展示了 CMP Facade
+数据集上的定性对比结果。相较于 CFP，所选取的
+CMP Facade 图像包含更加丰富的细粒度建筑构件，
+包括狭长的垂直构件、水平装饰带以及密集排列的
+窗户。在第三组和第四组样本中，部分对比方法存在
+水平结构断裂或相邻窗户区域粘连的现象。本文方法
+较好地保持了相邻构件之间的分隔关系，以及水平和
+垂直方向结构的连续性。这些结果体现了不同空间
+范围内建筑结构表达的重要性，特别是对具有明显
+方向性特征的建筑构件而言。
+
+图~\ref{fig:ruemonge_comparison} 展示了 RueMonge
+2014 数据集上的定性对比结果。所选取的图像具有
+重复排列的窗户、规则的楼层划分，以及明显的光照
+变化。在第一组样本中，部分对比方法在建筑底层
+产生破碎或类别识别错误的预测区域。本文方法获得
+了相对完整的入口分割结果。在第三组和第四组样本中，
+重复排列的窗户与底层入口在不均匀光照条件下仍具有
+较好的可辨识性。可视化结果体现了空间分离的立面
+区域之间的上下文信息对于重复建筑构件识别的意义。
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/CFP_v12.3_模型对比图.pdf}
+    \caption{CFP 数据集上的语义分割结果定性对比。
+    红色矩形框标注了用于视觉比较的局部区域。}
+    \label{fig:cfp_comparison}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/CMP_v12.3_模型对比图.pdf}
+    \caption{CMP Facade 数据集上的语义分割结果定性对比。
+    红色矩形框标注了用于视觉比较的局部区域。}
+    \label{fig:cmp_comparison}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/RueMonge_v12.3模型对比图.pdf}
+    \caption{RueMonge 2014 数据集上的语义分割结果
+    定性对比。红色矩形框标注了用于视觉比较的局部区域。
+    本文方法第二列结果包含样本专属后处理，
+    未纳入定性分析。}
+    \label{fig:ruemonge_comparison}
+\end{figure}
+
+综合三个数据集的定量与定性实验结果，所提出网络
+在不同建筑结构和场景条件下均取得了稳定的性能增益。
+细粒度结构类别与重复排列立面构件的分割性能提升，
+支持了本文在不同编码层级结合局部几何结构表达与
+非局部语义上下文建模的设计策略。两个特征增强模块
+的独立贡献将在第~\ref{sec:ablation} 节中进一步分析。
+
+\clearpage

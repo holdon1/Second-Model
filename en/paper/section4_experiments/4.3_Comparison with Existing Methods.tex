@@ -1,0 +1,195 @@
+\subsection{Comparison with Existing Methods}
+\label{sec:comparison}
+
+To evaluate the performance of the proposed network,
+comparative experiments are conducted on the CFP,
+CMP Facade, and RueMonge 2014 datasets against ten
+existing semantic segmentation methods.
+The competing methods include general-purpose semantic
+segmentation networks and methods specifically developed
+for facade parsing.
+Tables~\ref{tab:cfp_results}, \ref{tab:cmp_results},
+and \ref{tab:ruemonge_results} present the quantitative
+results in terms of class-wise IoU, mIoU, Acc, and mAcc.
+
+\input{tables/table_cfp_results.tex}
+\input{tables/table_cmp_results.tex}
+\input{tables/table_ruemonge_results.tex}
+
+On the CFP dataset, the proposed network achieves an
+mIoU of 68.4\% and an mAcc of 83.9\%, outperforming
+the competing methods in both metrics.
+Compared with SegFormer, the proposed network improves
+mIoU and mAcc by 3.3 and 5.8 percentage points,
+respectively, while maintaining an Acc of 90.0\%.
+The proposed network achieves the highest IoU in seven
+of the nine evaluated categories.
+In particular, the IoU values for building and window
+increase from 86.2\% and 67.3\% to 88.7\% and 69.0\%,
+respectively.
+Improvements are also observed in scene-related categories,
+including people, car, and sign.
+These results indicate that the proposed network improves
+the recognition of architectural elements while maintaining
+effective segmentation of surrounding objects in complex
+urban streetscapes.
+
+On the CMP Facade dataset, the proposed network achieves
+an mIoU of 58.2\%, an Acc of 82.8\%, and an mAcc of 76.0\%,
+ranking first in all three overall metrics.
+The mIoU exceeds that of SegFormer by 1.8 percentage
+points and that of PSPNet by 1.1 percentage points.
+Among the eleven evaluated categories, seven achieve
+the highest IoU values.
+The improvements in molding, cornice, pillar, and sill
+are particularly relevant to the representation of
+fine-grained architectural structures.
+Compared with SegFormer, the IoU values for cornice
+and pillar increase by 1.6 and 3.3 percentage points,
+respectively.
+These elements exhibit distinct directional characteristics
+and often occupy narrow or elongated spatial regions,
+making their segmentation dependent on accurate local
+structural representation.
+The results are consistent with the motivation of
+incorporating axial multi-scale feature aggregation
+into the hierarchical encoder representations.
+
+On the RueMonge 2014 dataset, the proposed network
+achieves an mIoU of 75.6\%, exceeding SegFormer and
+RTFP by 3.4 and 2.1 percentage points, respectively.
+The Acc and mAcc reach 90.8\% and 85.1\%, respectively,
+representing the highest overall performance among
+the compared methods.
+The proposed network achieves the highest IoU in five
+of the seven categories, including door, shop, balcony,
+window, and wall.
+Compared with SegFormer, the IoU values for door,
+window, and wall increase by 20.1, 4.0, and 8.1
+percentage points, respectively.
+The improvements in these architectural categories
+are relevant to the recognition of facade elements
+distributed across repetitive spatial arrangements.
+Meanwhile, the lower IoU values for sky and roof
+indicate that the performance improvements are primarily
+concentrated in architectural elements rather than
+uniformly distributed across all categories.
+
+\clearpage
+
+Qualitative comparisons with representative existing
+methods are presented in
+Figs.~\ref{fig:cfp_comparison},
+\ref{fig:cmp_comparison}, and
+\ref{fig:ruemonge_comparison}.
+Four representative images from each dataset are
+selected to illustrate segmentation performance under
+different architectural and imaging conditions.
+
+As shown in Fig.~\ref{fig:cfp_comparison}, the selected
+CFP images contain densely distributed windows,
+multiple buildings, perspective variations, and
+foreground occlusions.
+In the first example, several competing methods
+produce irregular or incomplete predictions of densely
+arranged windows and adjacent facade regions.
+The proposed network better preserves the separation
+between neighboring window instances and the structural
+organization of the facade.
+In the second example, the ground-floor doorway is
+more clearly distinguished from the surrounding facade
+than in the predictions of SegFormer and SegNeXt.
+These visual observations complement the improvements
+in class-wise IoU and illustrate the representation
+of facade structures under complex street-view conditions.
+
+The qualitative results on the CMP Facade dataset
+are shown in Fig.~\ref{fig:cmp_comparison}.
+Compared with CFP, the selected CMP Facade images
+contain more diverse fine-grained architectural elements,
+including narrow vertical structures, horizontal
+decorative bands, and densely arranged windows.
+In the third and fourth examples, several competing
+methods produce fragmented horizontal structures
+or merge neighboring window regions.
+The proposed network preserves clearer separation
+between adjacent elements and more continuous
+horizontal and vertical structural patterns.
+These results illustrate the importance of representing
+architectural elements at different spatial extents,
+particularly for facade components with pronounced
+directional characteristics.
+
+Figure~\ref{fig:ruemonge_comparison} presents the
+qualitative results on RueMonge 2014.
+The selected images exhibit repetitive window layouts,
+regular floor divisions, and substantial variations
+in illumination.
+In the first example, the proposed network produces
+a more coherent doorway region than several competing
+methods, whose predictions contain fragmented or
+incorrectly classified regions near the ground floor.
+In the third and fourth examples, repeated windows
+and ground-floor entrances remain distinguishable
+under uneven illumination.
+The visual results illustrate the relevance of
+contextual information from spatially separated
+facade regions to the recognition of repeated
+architectural elements.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/CFP_v12.3_模型对比图.pdf}
+    \caption{Qualitative comparison of semantic segmentation
+    results on the CFP dataset. Red boxes highlight selected
+    regions for visual comparison.}
+    \label{fig:cfp_comparison}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/CMP_v12.3_模型对比图.pdf}
+    \caption{Qualitative comparison of semantic segmentation
+    results on the CMP Facade dataset. Red boxes highlight
+    selected regions for visual comparison.}
+    \label{fig:cmp_comparison}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[
+        width=\linewidth,
+        height=0.88\textheight,
+        keepaspectratio
+    ]{figures/RueMonge_v12.3模型对比图.pdf}
+    \caption{Qualitative comparison of semantic segmentation
+    results on the RueMonge 2014 dataset. Red boxes highlight
+    selected regions for visual comparison.
+    The proposed method's result in the second column
+    includes sample-specific post-processing and is
+    excluded from the qualitative analysis.}
+    \label{fig:ruemonge_comparison}
+\end{figure}
+
+Overall, the quantitative and qualitative results
+demonstrate consistent performance improvements across
+facade datasets with different architectural patterns
+and scene characteristics.
+The improvements in fine-grained structural categories
+and repetitively arranged facade elements support the
+proposed strategy of integrating local geometric
+representation with non-local semantic context modeling
+at different encoding levels.
+The individual contributions of the two feature
+enhancement modules are further investigated in
+Section~\ref{sec:ablation}.
+
+\clearpage
